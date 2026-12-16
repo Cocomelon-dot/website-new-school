@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk Admin | SMP Alfa Omega</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="shortcut icon" href="logo1.jpg" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1A2B5F;
+            --ink-deep: #111D44;
+            --sun: #F5B82E;
+            --sky: #E9EFFA;
+            --paper: #FAFBFD;
+            --text: #1E2535;
+            --muted: #566079;
+            --line: #D6DDEC;
+            --focus: #2E5BE8;
+            --danger: #B3261E;
+            --font-head: 'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif;
+            --font-body: 'Figtree', 'Segoe UI', Arial, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 1.0625rem;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+        [hidden] { display: none !important; }
+
+        h1, h2, h3 {
+            font-family: var(--font-head);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 999px;
+            font: 600 1rem var(--font-body);
+            text-decoration: none;
+            border: 2px solid var(--ink);
+            background: var(--ink);
+            color: #fff;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+        .btn:hover { background: var(--ink-deep); }
+        .btn:disabled { opacity: .55; cursor: not-allowed; }
+        .btn-line { background: transparent; color: var(--ink); padding: 8px 20px; font-size: .95rem; }
+        .btn-line:hover { background: var(--ink); color: #fff; }
+
+        /* ============ LOGIN ============ */
+        .login {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .login-side {
+            background: var(--ink);
+            color: #fff;
+            padding: clamp(32px, 6vw, 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .login-side::after {
+            content: "";
+            position: absolute;
+            right: -90px; bottom: -90px;
+            width: 320px; height: 320px;
+            background: var(--sun);
+            border-radius: 50% 50% 20px 20px / 40% 40% 20px 20px;
+        }
+        .login-side .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #fff;
+            text-decoration: none;
+        }
+        .login-side .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+        .login-side h2 { color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); max-width: 14ch; position: relative; z-index: 1; }
+        .login-side p { color: #C9D3EE; max-width: 36ch; margin-top: 16px; position: relative; z-index: 1; }
+
+        .login-main {
+            display: grid;
+            place-items: center;
+            padding: 32px 20px;
+        }
+        .login-box { width: min(400px, 100%); }
+        .login-box h1 { font-size: 2.4rem; margin-bottom: 8px; }
+        .login-box > p { color: var(--muted); margin-bottom: 32px; }
+
+        .field { margin-bottom: 20px; }
+        .field label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+        .field input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            font: inherit;
+            color: var(--text);
+            transition: border-color .2s;
+        }
+        .field input:hover { border-color: #AEBBE0; }
+        .field input:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(46, 91, 232, .25); }
+
+        .pass-wrap { position: relative; }
+        .pass-wrap input { padding-right: 84px; }
+        .toggle-pass {
+            position: absolute;
+            right: 6px; top: 50%;
+            transform: translateY(-50%);
+            padding: 6px 12px;
+            border: none;
+            background: none;
+            font: 600 .9rem var(--font-body);
+            color: var(--ink);
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        .toggle-pass:hover { background: var(--sky); }
+
+        .login-box .btn { width: 100%; }
+        .msg { min-height: 1.65em; margin-top: 16px; font-size: .95rem; color: var(--muted); }
+        .msg.error { color: var(--danger); }
+
+        .demo-note {
+            margin-top: 28px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--sky);
+            font-size: .95rem;
+            color: var(--ink);
+        }
+        .demo-note strong { font-family: var(--font-head); }
+        .demo-note code {
+            font: 600 .95rem ui-monospace, Menlo, Consolas, monospace;
+            background: #fff;
+            padding: 1px 8px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 860px) {
+            .login { grid-template-columns: 1fr; }
+            .login-side { padding: 24px 20px 32px; gap: 28px; }
+            .login-side::after { width: 160px; height: 160px; right: -50px; bottom: -50px; }
+        }
+
+        /* ============ MONITORING ============ */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(250, 251, 253, .92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .topbar-in {
+            width: min(1160px, 100% - 40px);
+            margin-inline: auto;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .topbar .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--ink);
+            text-decoration: none;
+        }
+        .topbar .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+        .topbar-right { display: flex; align-items: center; gap: 14px; }
+        .who { color: var(--muted); font-size: .95rem; }
+
+        .dash { width: min(1160px, 100% - 40px); margin-inline: auto; padding-block: 40px 80px; }
+        .dash-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+        .dash-head h1 { font-size: clamp(2rem, 4vw, 3rem); }
+        .dash-head p { color: var(--muted); }
+
+        .contoh {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 999px;
+            background: var(--sun);
+            color: var(--ink-deep);
+            font-weight: 600;
+            font-size: .85rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .stat {
+            padding: 22px;
+            border-radius: 18px;
+            background: #fff;
+            border: 1px solid var(--line);
+        }
+        .stat:first-child { background: var(--ink); border-color: var(--ink); }
+        .stat:first-child .num, .stat:first-child .lbl { color: #fff; }
+        .stat .num { font-family: var(--font-head); font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--ink); }
+        .stat .lbl { color: var(--muted); margin-top: 6px; }
+
+        .grid-2 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; }
+        .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+        .panel h2 { font-size: 1.4rem; margin-bottom: 16px; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; color: var(--muted); font-weight: 500; font-size: .9rem; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); }
+        td { padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line); }
+        tr:last-child td { border-bottom: none; }
+        .tag {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 999px;
+            font-size: .85rem;
+            font-weight: 600;
+            background: var(--sky);
+            color: var(--ink);
+        }
+        .tag.hadir { background: #DDF3E6; color: #17613B; }
+        .tag.izin { background: #FFF1CF; color: #7A5600; }
+
+        .pesan-list { list-style: none; }
+        .pesan-list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+        .pesan-list li:last-child { border-bottom: none; }
+        .pesan-list strong { color: var(--ink); }
+        .pesan-list small { display: block; color: var(--muted); }
+
+        .bar-row { margin-bottom: 16px; }
+        .bar-row:last-child { margin-bottom: 0; }
+        .bar-top { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 500; }
+        .bar { height: 12px; border-radius: 999px; background: var(--sky); overflow: hidden; }
+        .bar span { display: block; height: 100%; border-radius: 999px; background: var(--ink); }
+
+        .tabel-scroll { overflow-x: auto; }
+
+        @media (max-width: 960px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .who { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition-duration: .01ms !important; }
+        }
+
+        /* ============ ISI MONITORING ============ */
+        .tabs-bar {
+            position: sticky;
+            top: 68px;
+            z-index: 9;
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+        }
+        .tabs-in {
+            width: min(1160px, 100% - 40px);
+            margin-inline: auto;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-block: 10px;
+        }
+        .tabs-in::-webkit-scrollbar { display: none; }
+        .tabbtn {
+            flex: none;
+            padding: 9px 20px;
+            border-radius: 999px;
+            border: 2px solid transparent;
+            background: none;
+            font: 600 .98rem var(--font-body);
+            color: var(--muted);
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+        .tabbtn:hover { background: var(--sky); color: var(--ink); }
+        .tabbtn[aria-selected="true"] { background: var(--ink); color: #fff; }
+        .badge {
+            display: inline-block;
+            min-width: 22px;
+            padding: 0 7px;
+            margin-left: 4px;
+            border-radius: 999px;
+            background: var(--sun);
+            color: var(--ink-deep);
+            font-size: .8rem;
+            text-align: center;
+        }
+
+        .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .toolbar input, .toolbar select {
+            padding: 10px 14px;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            font: inherit;
+            color: var(--text);
+        }
+        .toolbar input { flex: 1 1 220px; max-width: 340px; }
+        .toolbar input:focus, .toolbar select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(46, 91, 232, .25); }
+        .toolbar .count { color: var(--muted); font-size: .95rem; margin-right: auto; }
+
+        .kosong { padding: 24px 0 8px; color: var(--muted); }
+        .kosong.error { color: var(--danger); }
+        .catatan { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+
+        .tabel-scroll table { min-width: 460px; }
+        td a { color: var(--ink); font-weight: 600; text-underline-offset: 4px; text-decoration-color: var(--sun); }
+
+        .rendah { background: #FCE4E2; color: #8C1D18; font-weight: 600; }
+        .heat td { text-align: left; }
+
+        .btn-small { padding: 5px 14px; font-size: .88rem; }
+        .pesan-list li.baru { border-left: 4px solid var(--sun); padding-left: 14px; }
+        .pesan-list p { margin: 6px 0 10px; }
+        .pesan-list .sudah { color: var(--muted); font-size: .9rem; }
+
+        /* ============ INPUT DATA ============ */
+        .toolbar .btn-small { flex: none; }
+        .kosong-sel { color: var(--muted); padding: 18px 0; }
+        .aksi-baris { display: flex; gap: 8px; white-space: nowrap; }
+        .btn-line.btn-bahaya { border-color: var(--danger); color: var(--danger); }
+        .btn-line.btn-bahaya:hover { background: var(--danger); color: #fff; }
+        .btn-small { border-width: 2px; }
+        .btn:not(.btn-line).btn-small { padding: 8px 20px; font-size: .95rem; }
+        .data-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        dialog.dlg {
+            border: none;
+            border-radius: 20px;
+            padding: 28px;
+            width: min(480px, calc(100% - 32px));
+            margin: auto;
+            color: var(--text);
+            background: #fff;
+            box-shadow: 0 20px 60px rgba(17, 29, 68, .35);
+        }
+        dialog.dlg::backdrop { background: rgba(17, 29, 68, .55); }
+        .dlg h2 { font-size: 1.6rem; margin-bottom: 18px; }
+        .dlg .hint { color: var(--muted); font-size: .95rem; margin-bottom: 16px; }
+        .dlg .field select,
+        .dlg .field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            font: inherit;
+            color: var(--text);
+        }
+        .dlg .field textarea { resize: vertical; min-height: 160px; }
+        .dlg .field select:focus,
+        .dlg .field textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(46, 91, 232, .25); }
+        .dlg .msg { margin-top: 0; }
+        .dlg-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+        .dlg-actions .btn-line { padding: 13px 26px; font-size: 1rem; }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%);
+            z-index: 50;
+            max-width: min(520px, calc(100% - 32px));
+            padding: 12px 20px;
+            border-radius: 14px;
+            background: var(--ink-deep);
+            color: #fff;
+            font-size: .95rem;
+            box-shadow: 0 10px 30px rgba(17, 29, 68, .35);
+        }
+
+        /* ============ GALERI FOTO ============ */
+        .galeri-admin { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+        .foto-kartu { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+        .foto-kartu img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--sky); }
+        .foto-info { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px 4px; }
+        .foto-kartu .aksi-baris { padding: 8px 14px 14px; }
+        .foto-info .muted { color: var(--muted); font-weight: 400; }
+        .foto-kosong { grid-column: 1 / -1; }
+        .pratinjau { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 16px; }
+        .pratinjau:empty { display: none; }
+        .pratinjau img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; background: var(--sky); }
+        .dlg .field input[type="file"] { padding: 10px; }
+        .dlg .prog { color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HALAMAN LOGIN ================= -->
+    <div class="login" id="loginView">
+        <aside class="login-side">
+            <a href="tes.html" class="brand">
+                <img src="logo1.jpg" alt="">
+                SMP Alfa Omega
+            </a>
+            <div>
+                <h2>Panel monitoring sekolah</h2>
+                <p>Masuk untuk melihat data siswa, guru, kehadiran, dan pesan masuk.</p>
+            </div>
+        </aside>
+
+        <main class="login-main">
+            <div class="login-box">
+                <h1>Masuk</h1>
+                <p id="loginSub">Gunakan akun admin sekolah.</p>
+
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <label for="username" id="labelUser">Username</label>
+                        <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" required>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="pass-wrap">
+                            <input type="password" id="password" name="password" autocomplete="current-password" required>
+                            <button type="button" class="toggle-pass" id="togglePass" aria-label="Tampilkan password">Lihat</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" id="loginBtn">Masuk</button>
+                    <p class="msg" id="loginMsg" role="alert"></p>
+                </form>
+
+                <div class="demo-note" id="demoNote">
+                    <strong>Akun percobaan</strong><br>
+                    Username <code>admin</code><br>
+                    Password <code>AlfaOmega#2026</code>
+                    <button type="button" class="btn btn-line" id="isiOtomatis" style="margin-top:14px">Isi otomatis akun ini</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= HALAMAN MONITORING ================= -->
+    <div id="dashView" hidden>
+        <header class="topbar">
+            <div class="topbar-in">
+                <a href="tes.html" class="brand">
+                    <img src="logo1.jpg" alt="">
+                    SMP Alfa Omega
+                </a>
+                <div class="topbar-right">
+                    <span class="who" id="whoLabel"></span>
+                    <button class="btn btn-line" id="logoutBtn">Keluar</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs-bar" aria-label="Menu monitoring">
+            <div class="tabs-in" role="tablist">
+                <button class="tabbtn" role="tab" data-tab="ringkasan" aria-selected="true">Ringkasan</button>
+                <button class="tabbtn" role="tab" data-tab="siswa" aria-selected="false">Siswa</button>
+                <button class="tabbtn" role="tab" data-tab="guru" aria-selected="false">Guru</button>
+                <button class="tabbtn" role="tab" data-tab="kehadiran" aria-selected="false">Kehadiran</button>
+                <button class="tabbtn" role="tab" data-tab="galeri" aria-selected="false">Galeri</button>
+                <button class="tabbtn" role="tab" data-tab="pesan" aria-selected="false">Pesan <span class="badge" id="badgePesan" hidden></span></button>
+            </div>
+        </nav>
+
+        <main class="dash">
+            <div class="dash-head">
+                <div>
+                    <h1 id="judulTab">Monitoring sekolah</h1>
+                    <p id="tanggal"></p>
+                </div>
+                <span class="contoh" id="labelData">Data contoh</span>
+            </div>
+
+            <!-- RINGKASAN -->
+            <section class="tabpanel" id="tab-ringkasan" role="tabpanel">
+                <div class="stats" aria-label="Ringkasan">
+                    <div class="stat"><div class="num" id="statSiswa">0</div><div class="lbl">Siswa aktif</div></div>
+                    <div class="stat"><div class="num" id="statGuru">0</div><div class="lbl">Guru</div></div>
+                    <div class="stat"><div class="num" id="statKelas">0</div><div class="lbl">Rombel kelas</div></div>
+                    <div class="stat"><div class="num" id="statPesan">0</div><div class="lbl">Pesan belum dibaca</div></div>
+                </div>
+
+                <div class="grid-2">
+                    <section class="panel">
+                        <h2>Kehadiran guru hari ini</h2>
+                        <div class="tabel-scroll">
+                            <table>
+                                <thead><tr><th>Nama</th><th>Mata pelajaran</th><th>Status</th></tr></thead>
+                                <tbody id="guruRingkas"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="panel">
+                        <h2>Kehadiran siswa per kelas</h2>
+                        <div id="barKelas"></div>
+                    </section>
+                </div>
+
+                <section class="panel" style="margin-top:24px">
+                    <h2>Pesan masuk terbaru</h2>
+                    <ul class="pesan-list" id="pesanRingkas"></ul>
+                    <button class="btn btn-line" data-goto="pesan" style="margin-top:12px">Lihat semua pesan</button>
+                </section>
+
+                <section class="panel" style="margin-top:24px">
+                    <h2>Data dan cadangan</h2>
+                    <p class="catatan" style="margin:0 0 16px">Data siswa dan guru yang kamu input tersimpan di browser ini saja. Unduh cadangan secara berkala. File cadangan bisa dibuka lagi di komputer atau browser lain lewat "Pulihkan dari file".</p>
+                    <div class="data-actions">
+                        <button class="btn btn-line btn-small" id="unduhData">Unduh cadangan</button>
+                        <button class="btn btn-line btn-small" id="pulihData">Pulihkan dari file</button>
+                        <input type="file" id="berkasPulih" accept="application/json,.json" hidden>
+                        <button class="btn btn-line btn-small" id="contohData">Kembalikan data contoh</button>
+                        <button class="btn btn-line btn-small btn-bahaya" id="kosongData">Kosongkan semua data</button>
+                    </div>
+                </section>
+            </section>
+
+            <!-- SISWA -->
+            <section class="tabpanel" id="tab-siswa" role="tabpanel" hidden>
+                <div class="panel">
+                    <div class="toolbar">
+                        <input type="search" id="cariSiswa" placeholder="Cari nama atau NIS" aria-label="Cari siswa">
+                        <select id="filterKelas" aria-label="Filter kelas">
+                            <option value="">Semua kelas</option>
+                        </select>
+                        <span class="count" id="hitungSiswa" aria-live="polite"></span>
+                        <button class="btn btn-small" id="tambahSiswa">Tambah siswa</button>
+                        <button class="btn btn-line btn-small" id="tambahBanyak">Tambah banyak</button>
+                    </div>
+                    <div class="tabel-scroll">
+                        <table>
+                            <thead><tr><th>Nama</th><th>Kelas</th><th>NIS</th><th>Kehadiran</th><th>Aksi</th></tr></thead>
+                            <tbody id="bodySiswa"></tbody>
+                        </table>
+                    </div>
+                    <p class="kosong" id="kosongSiswa" hidden></p>
+                </div>
+            </section>
+
+            <!-- GURU -->
+            <section class="tabpanel" id="tab-guru" role="tabpanel" hidden>
+                <div class="panel">
+                    <div class="toolbar">
+                        <span class="count" id="hitungGuru"></span>
+                        <button class="btn btn-small" id="tambahGuru">Tambah guru</button>
+                    </div>
+                    <div class="tabel-scroll">
+                        <table>
+                            <thead><tr><th>Nama</th><th>Mata pelajaran</th><th>Status hari ini</th><th>Profil</th><th>Aksi</th></tr></thead>
+                            <tbody id="bodyGuru"></tbody>
+                        </table>
+                    </div>
+                    <p class="kosong" id="kosongGuru" hidden>Belum ada data guru. Tekan Tambah guru.</p>
+                </div>
+            </section>
+
+            <!-- KEHADIRAN -->
+            <section class="tabpanel" id="tab-kehadiran" role="tabpanel" hidden>
+                <div class="panel">
+                    <h2>Kehadiran siswa per kelas</h2>
+                    <div class="tabel-scroll">
+                        <table>
+                            <thead><tr><th>Kelas</th><th>Jumlah siswa</th><th>Rata-rata kehadiran</th></tr></thead>
+                            <tbody id="bodyHadir"></tbody>
+                        </table>
+                    </div>
+                    <p class="catatan">Angka dihitung dari kolom Kehadiran di data siswa. Merah muda menandai rata-rata di bawah 92%.</p>
+                </div>
+            </section>
+
+            <!-- GALERI -->
+            <section class="tabpanel" id="tab-galeri" role="tabpanel" hidden>
+                <div class="panel">
+                    <div class="toolbar">
+                        <span class="count" id="hitungFoto"></span>
+                        <button class="btn btn-small" id="tambahFoto">Tambah foto</button>
+                    </div>
+                    <p class="catatan" id="catatanGaleri" style="margin:0 0 16px"></p>
+                    <p class="kosong" id="statusGaleri" role="status" hidden></p>
+                    <ul class="galeri-admin" id="daftarFoto"></ul>
+                </div>
+            </section>
+
+            <!-- PESAN -->
+            <section class="tabpanel" id="tab-pesan" role="tabpanel" hidden>
+                <div class="panel">
+                    <div class="toolbar">
+                        <span class="count" id="hitungPesan"></span>
+                        <button class="btn btn-line" id="muatUlangPesan" hidden>Muat ulang</button>
+                        <button class="btn btn-line" id="bacaSemua">Tandai semua dibaca</button>
+                    </div>
+                    <p class="catatan" id="catatanPesan" style="margin:0 0 8px">Pesan di bawah masih contoh. Pesan dari form di website belum tersambung ke panel ini.</p>
+                    <p class="kosong" id="statusPesan" role="status" hidden></p>
+                    <ul class="pesan-list" id="pesanSemua"></ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- FORM TAMBAH / UBAH -->
+        <datalist id="daftarKelas"></datalist>
+
+        <dialog class="dlg" id="dlgSiswa" aria-labelledby="judulDlgSiswa">
+            <form id="formSiswa" novalidate>
+                <h2 id="judulDlgSiswa">Tambah siswa</h2>
+                <div class="field"><label for="sNama">Nama lengkap</label><input id="sNama" type="text" maxlength="80" autocomplete="off"></div>
+                <div class="field"><label for="sKelas">Kelas</label><input id="sKelas" type="text" list="daftarKelas" placeholder="Contoh: VII A" maxlength="20" autocomplete="off"></div>
+                <div class="field"><label for="sNis">NIS (boleh dikosongkan)</label><input id="sNis" type="text" inputmode="numeric" maxlength="20" autocomplete="off"></div>
+                <div class="field"><label for="sHadir">Kehadiran (%)</label><input id="sHadir" type="number" min="0" max="100" value="100"></div>
+                <p class="msg error" id="sErr" role="alert"></p>
+                <div class="dlg-actions">
+                    <button type="button" class="btn btn-line" data-tutup>Batal</button>
+                    <button type="submit" class="btn">Simpan</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="dlg" id="dlgGuru" aria-labelledby="judulDlgGuru">
+            <form id="formGuru" novalidate>
+                <h2 id="judulDlgGuru">Tambah guru</h2>
+                <div class="field"><label for="gNama">Nama</label><input id="gNama" type="text" maxlength="80" autocomplete="off"></div>
+                <div class="field"><label for="gMapel">Mata pelajaran</label><input id="gMapel" type="text" maxlength="60" placeholder="Contoh: Matematika" autocomplete="off"></div>
+                <div class="field">
+                    <label for="gStatus">Status hari ini</label>
+                    <select id="gStatus"><option value="hadir">Hadir</option><option value="izin">Izin</option></select>
+                </div>
+                <div class="field"><label for="gHref">Halaman profil (boleh dikosongkan)</label><input id="gHref" type="text" maxlength="120" placeholder="Contoh: miss1.html" autocomplete="off"></div>
+                <p class="msg error" id="gErr" role="alert"></p>
+                <div class="dlg-actions">
+                    <button type="button" class="btn btn-line" data-tutup>Batal</button>
+                    <button type="submit" class="btn">Simpan</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="dlg" id="dlgBanyak" aria-labelledby="judulDlgBanyak">
+            <form id="formBanyak" novalidate>
+                <h2 id="judulDlgBanyak">Tambah banyak siswa</h2>
+                <p class="hint">Satu siswa per baris, dengan format <strong>Nama, Kelas, NIS</strong>. Bisa juga ditempel langsung dari kolom Excel atau Google Sheets. Kolom NIS dan Kehadiran (%) boleh dikosongkan.</p>
+                <div class="field">
+                    <label for="bBanyak">Daftar siswa</label>
+                    <textarea id="bBanyak" rows="8" placeholder="Aditya Pratama, VII A, 20261001&#10;Bunga Lestari, VII A, 20261002"></textarea>
+                </div>
+                <p class="msg error" id="bErr" role="alert"></p>
+                <div class="dlg-actions">
+                    <button type="button" class="btn btn-line" data-tutup>Batal</button>
+                    <button type="submit" class="btn">Tambahkan</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="dlg" id="dlgFoto" aria-labelledby="judulDlgFoto">
+            <form id="formFoto" novalidate>
+                <h2 id="judulDlgFoto">Tambah foto</h2>
+                <div class="field" id="fieldBerkas">
+                    <label for="fBerkas">Pilih foto (boleh lebih dari satu)</label>
+                    <input id="fBerkas" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+                </div>
+                <div class="pratinjau" id="pratinjau"></div>
+                <div class="field">
+                    <label for="fJudul">Keterangan (boleh dikosongkan)</label>
+                    <input id="fJudul" type="text" maxlength="120" placeholder="Contoh: Lomba pramuka tingkat kota" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="fKategori">Kategori</label>
+                    <select id="fKategori"><option value="kegiatan">Kegiatan</option><option value="fasilitas">Fasilitas</option></select>
+                </div>
+                <p class="hint" id="fHint">Kalau memilih beberapa foto, keterangan dan kategori yang sama dipakai untuk semuanya. Foto dikecilkan otomatis.</p>
+                <p class="prog" id="fProg" role="status" hidden></p>
+                <p class="msg error" id="fErr" role="alert"></p>
+                <div class="dlg-actions">
+                    <button type="button" class="btn btn-line" data-tutup>Batal</button>
+                    <button type="submit" class="btn" id="fSimpan">Simpan</button>
+                </div>
+            </form>
+        </dialog>
+
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+        <script>
+
+        /* ---------- Pesan dari form "Hubungi kami" (Supabase) ----------
+           Isi dua nilai ini setelah membuat project Supabase (lihat petunjuk pemasangan).
+           Kalau sudah diisi, login memakai akun Supabase (email dan password) dan pesan
+           diambil dari database. Kalau kosong, panel memakai login lokal dan pesan contoh. */
+        const SUPABASE_URL = 'https://fuietdvfwsmjeuwlboxx.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1aWV0ZHZmd3NtamV1d2xib3h4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwODYzMDQsImV4cCI6MjExMjY2MjMwNH0.72sKlKSJOX1GcSJ3-3cFdfpesAGYvndel806e2j8blw';
+        const PAKAI_SB = !!(SUPABASE_URL && SUPABASE_KEY);
+
+        const MAX_COBA = 5;       // jumlah salah sebelum dikunci
+        const KUNCI_DETIK = 30;   // lama dikunci
+
+        const loginView = document.getElementById('loginView');
+        const dashView = document.getElementById('dashView');
+        const form = document.getElementById('loginForm');
+        const msg = document.getElementById('loginMsg');
+        const btn = document.getElementById('loginBtn');
+        const passInput = document.getElementById('password');
+
+        function simpan(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+        function ambil(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+        function hapus(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+
+        function tampilDashboard(user) {
+            loginView.hidden = true;
+            dashView.hidden = false;
+            document.title = 'Monitoring | SMP Alfa Omega';
+            document.getElementById('whoLabel').textContent = 'Masuk sebagai ' + user;
+            document.getElementById('tanggal').textContent =
+                new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            window.scrollTo(0, 0);
+        }
+
+        function tampilLogin() {
+            dashView.hidden = true;
+            loginView.hidden = false;
+            document.title = 'Masuk Admin | SMP Alfa Omega';
+            form.reset();
+            msg.textContent = '';
+            document.getElementById('username').focus();
+        }
+
+        /* Lihat / sembunyikan password */
+        document.getElementById('togglePass').addEventListener('click', e => {
+            const tampil = passInput.type === 'password';
+            passInput.type = tampil ? 'text' : 'password';
+            e.currentTarget.textContent = tampil ? 'Sembunyikan' : 'Lihat';
+            e.currentTarget.setAttribute('aria-label', tampil ? 'Sembunyikan password' : 'Tampilkan password');
+        });
+
+        /* Isi otomatis akun percobaan (menghindari salah ketik, terutama tanda # di HP) */
+        document.getElementById('isiOtomatis').addEventListener('click', () => {
+            form.username.value = ADMIN_USER;
+            form.password.value = ADMIN_PASS;
+            msg.classList.remove('error');
+            msg.textContent = 'Terisi. Tekan Masuk.';
+            btn.focus();
+        });
+
+        /* Kunci sementara setelah terlalu banyak salah */
+        let gagal = 0;
+        let kunciSampai = 0;
+        let timer = null;
+
+        function mulaiKunci() {
+            btn.disabled = true;
+            clearInterval(timer);
+            timer = setInterval(() => {
+                const sisa = Math.ceil((kunciSampai - Date.now()) / 1000);
+                if (sisa <= 0) {
+                    clearInterval(timer);
+                    btn.disabled = false;
+                    gagal = 0;
+                    msg.classList.remove('error');
+                    msg.textContent = '';
+                } else {
+                    msg.classList.add('error');
+                    msg.textContent = 'Terlalu banyak percobaan. Coba lagi dalam ' + sisa + ' detik.';
+                }
+            }, 250);
+        }
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            if (Date.now() < kunciSampai) return;
+
+            const u = form.username.value.trim();
+            const p = form.password.value;
+
+            if (!u || !p) {
+                msg.classList.add('error');
+                msg.textContent = PAKAI_SB ? 'Isi email dan password.' : 'Isi username dan password.';
+                return;
+            }
+
+            if (PAKAI_SB) { masukSupabase(u, p); return; }
+
+            if (u.toLowerCase() === ADMIN_USER.toLowerCase() && p.trim() === ADMIN_PASS) {
+                simpan('login', ADMIN_USER);
+                gagal = 0;
+                tampilDashboard(ADMIN_USER);
+            } else {
+                gagal++;
+                form.password.value = '';
+                form.password.focus();
+                if (gagal >= MAX_COBA) {
+                    kunciSampai = Date.now() + KUNCI_DETIK * 1000;
+                    mulaiKunci();
+                } else {
+                    msg.classList.add('error');
+                    msg.textContent = 'Username atau password salah. Sisa percobaan: ' + (MAX_COBA - gagal) + '.';
+                }
+            }
+        });
+
+        async function masukSupabase(email, password) {
+            btn.disabled = true;
+            msg.classList.remove('error');
+            msg.textContent = 'Memeriksa...';
+            try {
+                await sbMasuk(email, password);
+                gagal = 0;
+                msg.textContent = '';
+                tampilDashboard(sesiSB.email);
+                mulaiPesan();
+            } catch (err) {
+                form.password.value = '';
+                msg.classList.add('error');
+                if (err.salah) {
+                    gagal++;
+                    if (gagal >= MAX_COBA) {
+                        kunciSampai = Date.now() + KUNCI_DETIK * 1000;
+                        mulaiKunci();
+                    } else {
+                        msg.textContent = 'Email atau password salah. Sisa percobaan: ' + (MAX_COBA - gagal) + '.';
+                    }
+                } else {
+                    msg.textContent = 'Tidak bisa terhubung ke server. Periksa koneksi internet lalu coba lagi.';
+                }
+            } finally {
+                if (Date.now() >= kunciSampai) btn.disabled = false;
+            }
+        }
+
+        function keluar() {
+            hapus('login');
+            simpanSesi(null);
+            clearInterval(tmrPesan);
+            if (PAKAI_SB) { pesan = []; foto = []; }
+            bukaTab('ringkasan');
+            tampilLogin();
+            renderPesan();
+            renderGaleri();
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', keluar);
+
+
+        /* ---------- Data siswa dan guru ---------- */
+        const DB_KEY = 'alfaomega_admin_v1';
+        const KELAS_UMUM = ['VII A','VII B','VIII A','VIII B','IX A','IX B'];
+        const NAMA_DEPAN = ['Aditya','Bunga','Citra','Dimas','Eka','Fajar','Gita','Hendra','Indah','Joko','Kirana','Lintang','Maya','Nanda','Oka','Putri','Rizky','Salsa','Tegar','Umi','Vina','Wahyu','Yusuf','Zahra'];
+        const NAMA_BELAKANG = ['Pratama','Lestari','Saputra','Wijaya','Rahmawati','Hidayat','Kusuma','Santoso','Permata','Nugroho'];
+
+        const $ = id => document.getElementById(id);
+        const teks = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+        const rata = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0;
+        function esc(t) {
+            return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function idBaru() { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+        function dataContohSiswa() {
+            return Array.from({ length: 36 }, (_, i) => ({
+                id: 's' + i,
+                nama: NAMA_DEPAN[i % 24] + ' ' + NAMA_BELAKANG[(i * 3) % 10],
+                kelas: KELAS_UMUM[i % 6],
+                nis: '2026' + String(1001 + i),
+                hadir: 88 + (i * 7) % 12
+            }));
+        }
+        function dataContohGuru() {
+            return [
+                { id: 'g1', nama: 'Tri Fajar Sahari', mapel: 'Matematika', hadir: true,  href: 'miss1.html' },
+                { id: 'g2', nama: 'Siti',             mapel: 'Matematika', hadir: true,  href: 'miss2.html' },
+                { id: 'g3', nama: 'Joko Widodo',      mapel: 'Matematika', hadir: false, href: 'mr1.html' },
+                { id: 'g4', nama: 'Budi Santoso',     mapel: 'Matematika', hadir: true,  href: 'mr2.html' },
+                { id: 'g5', nama: 'Ahmad Yani',       mapel: 'Matematika', hadir: true,  href: 'miss3.html' },
+                { id: 'g6', nama: 'Prabowo',          mapel: 'Matematika', hadir: true,  href: 'miss4.html' },
+                { id: 'g7', nama: 'Subianto',         mapel: 'Matematika', hadir: false, href: 'miss5.html' }
+            ];
+        }
+
+        let pesan = PAKAI_SB ? [] : [
+            { id: 1, nama: 'Rina Wulandari', perlu: 'Informasi pendaftaran', isi: 'Kapan pendaftaran tahun ajaran baru dibuka?', waktu: 'Hari ini, 09.12', baca: false },
+            { id: 2, nama: 'Agus Prasetyo',  perlu: 'Kunjungan ke sekolah',  isi: 'Apakah boleh berkunjung hari Sabtu?',          waktu: 'Hari ini, 08.40', baca: false },
+            { id: 3, nama: 'Dewi Lestari',   perlu: 'Pertanyaan lainnya',    isi: 'Apakah ada beasiswa untuk siswa berprestasi?',  waktu: 'Kemarin, 15.30',  baca: false },
+            { id: 4, nama: 'Hadi Kurniawan', perlu: 'Informasi pendaftaran', isi: 'Berkas apa saja yang perlu disiapkan?',        waktu: 'Kemarin, 10.05',  baca: true },
+            { id: 5, nama: 'Maria Susanti',  perlu: 'Pertanyaan lainnya',    isi: 'Apakah tersedia antar-jemput siswa?',          waktu: '2 hari lalu',     baca: true }
+        ];
+
+        /* Membersihkan data (juga dipakai saat memulihkan file cadangan) */
+        function rapikanSiswa(o) {
+            if (!o || typeof o !== 'object') return null;
+            const nama = teks(o.nama, 80), kelas = teks(o.kelas, 20);
+            if (!nama || !kelas) return null;
+            let h = Number(o.hadir);
+            if (!isFinite(h)) h = 100;
+            h = Math.max(0, Math.min(100, Math.round(h)));
+            const id = /^[\w-]{1,30}$/.test(String(o.id || '')) ? String(o.id) : idBaru();
+            return { id, nama, kelas, nis: teks(o.nis, 20), hadir: h };
+        }
+        function rapikanGuru(o) {
+            if (!o || typeof o !== 'object') return null;
+            const nama = teks(o.nama, 80), mapel = teks(o.mapel, 60);
+            if (!nama || !mapel) return null;
+            const h = teks(o.href, 120);
+            const href = /^[\w\-.\/]+\.html?$/i.test(h) ? h : '';
+            const id = /^[\w-]{1,30}$/.test(String(o.id || '')) ? String(o.id) : idBaru();
+            return { id, nama, mapel, hadir: o.hadir !== false, href };
+        }
+
+        let siswa = [], guru = [], dataContoh = true;
+
+        function muatData() {
+            let raw = null;
+            try { raw = JSON.parse(localStorage.getItem(DB_KEY) || 'null'); } catch (e) {}
+            if (raw && Array.isArray(raw.siswa) && Array.isArray(raw.guru)) {
+                siswa = raw.siswa.map(rapikanSiswa).filter(Boolean);
+                guru = raw.guru.map(rapikanGuru).filter(Boolean);
+                dataContoh = false;
+            } else {
+                siswa = dataContohSiswa();
+                guru = dataContohGuru();
+                dataContoh = true;
+            }
+        }
+
+        let tmrToast;
+        function toast(t) {
+            const el = $('toast');
+            el.textContent = t;
+            el.hidden = false;
+            clearTimeout(tmrToast);
+            tmrToast = setTimeout(() => { el.hidden = true; }, 3800);
+        }
+
+        function simpanData() {
+            dataContoh = false;
+            try {
+                localStorage.setItem(DB_KEY, JSON.stringify({ siswa, guru }));
+                return true;
+            } catch (e) {
+                toast('Data tidak bisa disimpan di browser ini (mungkin mode privat). Unduh cadangan agar tidak hilang.');
+                return false;
+            }
+        }
+
+        const urutKelas = k => { const i = KELAS_UMUM.indexOf(k); return i < 0 ? 100 : i; };
+        function daftarKelas() {
+            return [...new Set(siswa.map(s => s.kelas))].sort((a, b) => urutKelas(a) - urutKelas(b) || a.localeCompare(b, 'id'));
+        }
+        const rataKelas = k => rata(siswa.filter(s => s.kelas === k).map(s => s.hadir));
+
+        function statusTag(ok) {
+            return ok ? '<span class="tag hadir">Hadir</span>' : '<span class="tag izin">Izin</span>';
+        }
+        function tombolAksi(jenis, id) {
+            return '<div class="aksi-baris"><button class="btn btn-line btn-small" data-ubah-' + jenis + '="' + esc(id) + '">Ubah</button>' +
+                   '<button class="btn btn-line btn-small btn-bahaya" data-hapus-' + jenis + '="' + esc(id) + '">Hapus</button></div>';
+        }
+
+        /* ---------- Tampilan ---------- */
+        function renderRingkasan() {
+            const kls = daftarKelas();
+            $('statSiswa').textContent = siswa.length;
+            $('statGuru').textContent = guru.length;
+            $('statKelas').textContent = kls.length;
+
+            $('guruRingkas').innerHTML = guru.length
+                ? guru.slice(0, 5).map(g => '<tr><td>' + esc(g.nama) + '</td><td>' + esc(g.mapel) + '</td><td>' + statusTag(g.hadir) + '</td></tr>').join('')
+                : '<tr><td colspan="3" class="kosong-sel">Belum ada data guru.</td></tr>';
+
+            $('barKelas').innerHTML = kls.length
+                ? kls.map(k => {
+                    const p = rataKelas(k);
+                    return '<div class="bar-row"><div class="bar-top"><span>Kelas ' + esc(k) + '</span><span>' + p + '%</span></div>' +
+                           '<div class="bar"><span style="width:' + p + '%"></span></div></div>';
+                }).join('')
+                : '<p class="kosong">Belum ada data siswa.</p>';
+        }
+
+        function renderFilterKelas() {
+            const sel = $('filterKelas');
+            const cur = sel.value;
+            const kls = daftarKelas();
+            sel.innerHTML = '<option value="">Semua kelas</option>' + kls.map(k => '<option>' + esc(k) + '</option>').join('');
+            sel.value = kls.includes(cur) ? cur : '';
+            const semua = [...new Set(KELAS_UMUM.concat(kls))];
+            $('daftarKelas').innerHTML = semua.map(k => '<option value="' + esc(k) + '">').join('');
+        }
+
+        function renderSiswa() {
+            const q = $('cariSiswa').value.trim().toLowerCase();
+            const k = $('filterKelas').value;
+            const hasil = siswa.filter(s =>
+                (!k || s.kelas === k) && (!q || s.nama.toLowerCase().includes(q) || s.nis.toLowerCase().includes(q)));
+
+            $('bodySiswa').innerHTML = hasil.map(s =>
+                '<tr><td>' + esc(s.nama) + '</td><td>' + esc(s.kelas) + '</td><td>' + (esc(s.nis) || '-') + '</td><td>' + s.hadir + '%</td><td>' + tombolAksi('siswa', s.id) + '</td></tr>').join('');
+            $('hitungSiswa').textContent = 'Menampilkan ' + hasil.length + ' dari ' + siswa.length + ' siswa';
+            $('kosongSiswa').hidden = hasil.length > 0;
+            $('kosongSiswa').textContent = siswa.length
+                ? 'Tidak ada siswa yang cocok. Ubah kata kunci atau filter kelas.'
+                : 'Belum ada data siswa. Tekan Tambah siswa atau Tambah banyak.';
+        }
+
+        function renderGuru() {
+            $('bodyGuru').innerHTML = guru.map(g =>
+                '<tr><td>' + esc(g.nama) + '</td><td>' + esc(g.mapel) + '</td><td>' + statusTag(g.hadir) + '</td><td>' +
+                (g.href ? '<a href="' + esc(g.href) + '">Lihat profil</a>' : '-') + '</td><td>' + tombolAksi('guru', g.id) + '</td></tr>').join('');
+            $('hitungGuru').textContent = guru.length + ' guru';
+            $('kosongGuru').hidden = guru.length > 0;
+        }
+
+        function renderHadir() {
+            const kls = daftarKelas();
+            $('bodyHadir').innerHTML = kls.length
+                ? kls.map(k => {
+                    const p = rataKelas(k);
+                    const n = siswa.filter(s => s.kelas === k).length;
+                    return '<tr><td><strong>' + esc(k) + '</strong></td><td>' + n + '</td><td class="' + (p < 92 ? 'rendah' : '') + '">' + p + '%</td></tr>';
+                }).join('')
+                : '<tr><td colspan="3" class="kosong-sel">Belum ada data siswa.</td></tr>';
+        }
+
+        function itemPesan(p) {
+            return '<li class="' + (p.baca ? '' : 'baru') + '"><strong>' + esc(p.nama) + '</strong> <span class="tag">' + esc(p.perlu) + '</span>' +
+                   '<small>' + esc(p.waktu) + '</small><p>' + esc(p.isi) + '</p>' +
+                   '<div class="aksi-baris">' +
+                   (p.baca ? '<span class="sudah">Sudah dibaca</span>'
+                           : '<button class="btn btn-line btn-small" data-baca="' + p.id + '">Tandai dibaca</button>') +
+                   (PAKAI_SB ? '<button class="btn btn-line btn-small btn-bahaya" data-hapus-pesan="' + p.id + '">Hapus</button>' : '') +
+                   '</div></li>';
+        }
+
+        function renderPesan() {
+            const belum = pesan.filter(p => !p.baca).length;
+            $('statPesan').textContent = belum;
+            $('badgePesan').textContent = belum;
+            $('badgePesan').hidden = belum === 0;
+            $('hitungPesan').textContent = belum + ' belum dibaca dari ' + pesan.length + ' pesan';
+            $('bacaSemua').disabled = belum === 0;
+            const kosongPesan = '<li><span class="kosong-sel">Belum ada pesan masuk.</span></li>';
+            $('pesanRingkas').innerHTML = pesan.length ? pesan.slice(0, 3).map(itemPesan).join('') : kosongPesan;
+            $('pesanSemua').innerHTML = pesan.length ? pesan.map(itemPesan).join('') : kosongPesan;
+        }
+
+        function renderSemua() {
+            renderRingkasan(); renderFilterKelas(); renderSiswa(); renderGuru(); renderHadir(); renderGaleri(); renderPesan();
+            $('labelData').textContent = dataContoh ? 'Data contoh' : 'Data tersimpan di browser ini';
+        }
+
+        /* ---------- Pesan dari Supabase ---------- */
+        const SB_BASE = SUPABASE_URL.replace(/\/+$/, '');
+        let sesiSB = null;
+        let tmrPesan = null;
+
+        function simpanSesi(s) {
+            sesiSB = s;
+            if (s) simpan('sb_sesi', JSON.stringify(s)); else hapus('sb_sesi');
+        }
+        function muatSesi() {
+            try { sesiSB = JSON.parse(ambil('sb_sesi') || 'null'); } catch (e) { sesiSB = null; }
+        }
+
+        async function sbAuth(grant, body) {
+            const r = await fetch(SB_BASE + '/auth/v1/token?grant_type=' + grant, {
+                method: 'POST',
+                headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const d = await r.json().catch(() => ({}));
+            if (r.status === 400 || r.status === 401 || r.status === 422) { const e = new Error('salah'); e.salah = true; throw e; }
+            if (!r.ok || !d.access_token) throw new Error('server');
+            simpanSesi({
+                token: d.access_token,
+                refresh: d.refresh_token,
+                exp: Date.now() + (d.expires_in || 3600) * 1000,
+                email: (d.user && d.user.email) || (sesiSB && sesiSB.email) || ''
+            });
+        }
+        const sbMasuk = (email, password) => sbAuth('password', { email: email, password: password });
+
+        async function sbToken() {
+            if (!sesiSB) { const e = new Error('belum masuk'); e.salah = true; throw e; }
+            if (Date.now() > sesiSB.exp - 60000) await sbAuth('refresh_token', { refresh_token: sesiSB.refresh });
+            return sesiSB.token;
+        }
+
+        async function sbApi(path, opsi) {
+            const token = await sbToken();
+            const o = opsi || {};
+            const r = await fetch(SB_BASE + '/rest/v1/' + path, {
+                method: o.method || 'GET',
+                body: o.body,
+                headers: Object.assign({ apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, o.headers || {})
+            });
+            if (r.status === 401) { const e = new Error('izin'); e.izin = true; throw e; }
+            if (r.status === 403) { const e = new Error('ditolak'); e.ditolak = true; throw e; }
+            if (!r.ok) throw new Error('http ' + r.status);
+            const isi = await r.text();            // 201/204 dengan body kosong itu normal
+            return isi ? JSON.parse(isi) : null;
+        }
+
+        function sesiHabis() { toast('Sesi berakhir. Silakan masuk lagi.'); keluar(); }
+        const gagalSesi = err => err && (err.izin || err.salah);
+
+        function bentukPesan(r) {
+            return {
+                id: r.id, nama: r.nama, perlu: r.keperluan, isi: r.isi, baca: !!r.dibaca,
+                waktu: new Date(r.dibuat).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+            };
+        }
+
+        async function muatPesan(diam) {
+            if (!PAKAI_SB || !sesiSB) return;
+            const st = $('statusPesan');
+            if (!diam) { st.hidden = false; st.classList.remove('error'); st.textContent = 'Memuat pesan...'; }
+            try {
+                const data = await sbApi('pesan?select=id,dibuat,nama,keperluan,isi,dibaca&order=dibuat.desc&limit=200');
+                pesan = data.map(bentukPesan);
+                st.hidden = true;
+                renderPesan();
+            } catch (err) {
+                if (gagalSesi(err)) { sesiHabis(); return; }
+                st.hidden = false;
+                st.classList.add('error');
+                st.textContent = err.ditolak
+                    ? 'Akses ke tabel pesan ditolak oleh Supabase. Jalankan supabase-setup.sql (versi terbaru) di SQL Editor, lalu tekan Muat ulang.'
+                    : 'Pesan belum bisa dimuat. Periksa koneksi internet lalu tekan Muat ulang.';
+            }
+        }
+
+        function mulaiPesan() {
+            muatPesan(false);
+            muatGaleri(false);
+            clearInterval(tmrPesan);
+            tmrPesan = setInterval(() => muatPesan(true), 60000);
+        }
+
+        async function tandaiBaca(id) {
+            const p = pesan.find(x => x.id === id);
+            if (!p || p.baca) return;
+            if (!PAKAI_SB) { p.baca = true; renderPesan(); return; }
+            try {
+                await sbApi('pesan?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ dibaca: true }) });
+                p.baca = true; renderPesan();
+            } catch (err) {
+                if (gagalSesi(err)) { sesiHabis(); return; }
+                toast('Gagal menandai pesan. Coba lagi.');
+            }
+        }
+
+        async function semuaDibaca() {
+            if (!PAKAI_SB) { pesan.forEach(p => { p.baca = true; }); renderPesan(); return; }
+            try {
+                await sbApi('pesan?dibaca=eq.false', { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ dibaca: true }) });
+                pesan.forEach(p => { p.baca = true; }); renderPesan();
+            } catch (err) {
+                if (gagalSesi(err)) { sesiHabis(); return; }
+                toast('Gagal menandai pesan. Coba lagi.');
+            }
+        }
+
+        async function hapusPesan(id) {
+            const p = pesan.find(x => x.id === id);
+            if (!p || !confirm('Hapus pesan dari "' + p.nama + '"?')) return;
+            try {
+                await sbApi('pesan?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+                pesan = pesan.filter(x => x !== p); renderPesan(); toast('Pesan dihapus.');
+            } catch (err) {
+                if (gagalSesi(err)) { sesiHabis(); return; }
+                toast('Gagal menghapus pesan. Coba lagi.');
+            }
+        }
+
+        /* ---------- Tab ---------- */
+        const JUDUL = { ringkasan: 'Monitoring sekolah', siswa: 'Data siswa', guru: 'Data guru', kehadiran: 'Kehadiran', galeri: 'Galeri foto', pesan: 'Pesan masuk' };
+
+        function bukaTab(nama) {
+            document.querySelectorAll('.tabbtn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === nama)));
+            document.querySelectorAll('.tabpanel').forEach(p => { p.hidden = p.id !== 'tab-' + nama; });
+            $('judulTab').textContent = JUDUL[nama];
+        }
+        document.querySelectorAll('.tabbtn').forEach(b => b.addEventListener('click', () => bukaTab(b.dataset.tab)));
+
+        /* ---------- Form siswa ---------- */
+        let sedangUbah = { siswa: null, guru: null, foto: null };
+
+        function bukaDlgSiswa(id) {
+            const s = id ? siswa.find(x => x.id === id) : null;
+            sedangUbah.siswa = s ? s.id : null;
+            $('judulDlgSiswa').textContent = s ? 'Ubah data siswa' : 'Tambah siswa';
+            $('sNama').value = s ? s.nama : '';
+            $('sKelas').value = s ? s.kelas : '';
+            $('sNis').value = s ? s.nis : '';
+            $('sHadir').value = s ? s.hadir : 100;
+            $('sErr').textContent = '';
+            $('dlgSiswa').showModal();
+            $('sNama').focus();
+        }
+
+        $('formSiswa').addEventListener('submit', e => {
+            e.preventDefault();
+            const o = rapikanSiswa({
+                id: sedangUbah.siswa,
+                nama: $('sNama').value, kelas: $('sKelas').value, nis: $('sNis').value,
+                hadir: $('sHadir').value === '' ? 100 : $('sHadir').value
+            });
+            if (!o) { $('sErr').textContent = 'Isi nama dan kelas dulu.'; return; }
+            if (sedangUbah.siswa) {
+                const i = siswa.findIndex(x => x.id === sedangUbah.siswa);
+                if (i > -1) siswa[i] = o;
+            } else {
+                siswa.push(o);
+            }
+            simpanData();
+            renderSemua();
+            $('dlgSiswa').close();
+            toast('Data siswa disimpan.');
+        });
+
+        /* ---------- Tambah banyak siswa ---------- */
+        $('tambahBanyak').addEventListener('click', () => {
+            $('bBanyak').value = '';
+            $('bErr').textContent = '';
+            $('dlgBanyak').showModal();
+            $('bBanyak').focus();
+        });
+
+        $('formBanyak').addEventListener('submit', e => {
+            e.preventDefault();
+            let tambah = 0, lewat = 0;
+            $('bBanyak').value.split(/\r?\n/).forEach((baris, i) => {
+                if (!baris.trim()) return;
+                const c = baris.split(/\t|;|,/).map(x => x.trim());
+                if (i === 0 && /^nama/i.test(c[0])) return;
+                const o = rapikanSiswa({
+                    nama: c[0], kelas: c[1], nis: c[2],
+                    hadir: c[3] ? c[3].replace('%', '') : 100
+                });
+                if (o) { siswa.push(o); tambah++; } else { lewat++; }
+            });
+            if (!tambah) {
+                $('bErr').textContent = 'Tidak ada baris yang bisa dibaca. Gunakan format: Nama, Kelas, NIS.';
+                return;
+            }
+            simpanData();
+            renderSemua();
+            $('dlgBanyak').close();
+            toast(tambah + ' siswa ditambahkan' + (lewat ? ', ' + lewat + ' baris dilewati karena nama atau kelas kosong.' : '.'));
+        });
+
+        /* ---------- Form guru ---------- */
+        function bukaDlgGuru(id) {
+            const g = id ? guru.find(x => x.id === id) : null;
+            sedangUbah.guru = g ? g.id : null;
+            $('judulDlgGuru').textContent = g ? 'Ubah data guru' : 'Tambah guru';
+            $('gNama').value = g ? g.nama : '';
+            $('gMapel').value = g ? g.mapel : '';
+            $('gStatus').value = g && !g.hadir ? 'izin' : 'hadir';
+            $('gHref').value = g ? g.href : '';
+            $('gErr').textContent = '';
+            $('dlgGuru').showModal();
+            $('gNama').focus();
+        }
+
+        $('formGuru').addEventListener('submit', e => {
+            e.preventDefault();
+            const o = rapikanGuru({
+                id: sedangUbah.guru,
+                nama: $('gNama').value, mapel: $('gMapel').value,
+                hadir: $('gStatus').value === 'hadir', href: $('gHref').value
+            });
+            if (!o) { $('gErr').textContent = 'Isi nama dan mata pelajaran dulu.'; return; }
+            if (sedangUbah.guru) {
+                const i = guru.findIndex(x => x.id === sedangUbah.guru);
+                if (i > -1) guru[i] = o;
+            } else {
+                guru.push(o);
+            }
+            simpanData();
+            renderSemua();
+            $('dlgGuru').close();
+            toast('Data guru disimpan.');
+        });
+
+        $('tambahSiswa').addEventListener('click', () => bukaDlgSiswa(null));
+        $('tambahGuru').addEventListener('click', () => bukaDlgGuru(null));
+
+        /* ---------- Klik tombol di tabel dan daftar ---------- */
+        document.addEventListener('click', e => {
+            const t = e.target;
+            const tutup = t.closest('[data-tutup]');
+            if (tutup) { tutup.closest('dialog').close(); return; }
+
+            const goto = t.closest('[data-goto]');
+            if (goto) { bukaTab(goto.dataset.goto); window.scrollTo(0, 0); return; }
+
+            const baca = t.closest('[data-baca]');
+            if (baca) { tandaiBaca(Number(baca.dataset.baca)); return; }
+            const hpP = t.closest('[data-hapus-pesan]');
+            if (hpP) { hapusPesan(Number(hpP.dataset.hapusPesan)); return; }
+
+            const ubS = t.closest('[data-ubah-siswa]');
+            if (ubS) { bukaDlgSiswa(ubS.dataset.ubahSiswa); return; }
+            const hpS = t.closest('[data-hapus-siswa]');
+            if (hpS) {
+                const s = siswa.find(x => x.id === hpS.dataset.hapusSiswa);
+                if (s && confirm('Hapus siswa "' + s.nama + '"?')) {
+                    siswa = siswa.filter(x => x !== s);
+                    simpanData(); renderSemua(); toast('Siswa dihapus.');
+                }
+                return;
+            }
+
+            const ubF = t.closest('[data-ubah-foto]');
+            if (ubF) { bukaDlgFoto(ubF.dataset.ubahFoto); return; }
+            const hpF = t.closest('[data-hapus-foto]');
+            if (hpF) { hapusFoto(hpF.dataset.hapusFoto); return; }
+
+            const ubG = t.closest('[data-ubah-guru]');
+            if (ubG) { bukaDlgGuru(ubG.dataset.ubahGuru); return; }
+            const hpG = t.closest('[data-hapus-guru]');
+            if (hpG) {
+                const g = guru.find(x => x.id === hpG.dataset.hapusGuru);
+                if (g && confirm('Hapus guru "' + g.nama + '"?')) {
+                    guru = guru.filter(x => x !== g);
+                    simpanData(); renderSemua(); toast('Guru dihapus.');
+                }
+            }
+        });
+
+        /* ---------- Galeri foto ---------- */
+        const GALERI_KEY = 'alfaomega_galeri_v1';
+        const KATEGORI = { kegiatan: 'Kegiatan', fasilitas: 'Fasilitas' };
+        let foto = [];
+
+        function bacaGaleriLokal() {
+            try {
+                const r = JSON.parse(localStorage.getItem(GALERI_KEY) || '[]');
+                if (!Array.isArray(r)) return [];
+                return r.filter(f => f && typeof f.url === 'string' && /^data:image\/jpeg;base64,/.test(f.url)).map(f => ({
+                    id: String(f.id), judul: teks(f.judul, 120), kategori: f.kategori === 'fasilitas' ? 'fasilitas' : 'kegiatan', url: f.url
+                }));
+            } catch (e) { return []; }
+        }
+        function simpanGaleriLokal() {
+            try { localStorage.setItem(GALERI_KEY, JSON.stringify(foto)); return true; } catch (e) { return false; }
+        }
+        if (!PAKAI_SB) foto = bacaGaleriLokal();
+
+        $('catatanGaleri').textContent = PAKAI_SB
+            ? 'Foto yang kamu unggah langsung tampil di galeri website (halaman utama dan halaman Galeri). Setelah ada foto di sini, foto bawaan website tidak ditampilkan lagi.'
+            : 'Mode percobaan: foto hanya tersimpan di browser ini dan belum tampil di website. Sambungkan Supabase agar foto langsung tampil di galeri website.';
+
+        const urlFoto = path => SB_BASE + '/storage/v1/object/public/galeri/' + encodeURIComponent(path);
+
+        async function muatGaleri(diam) {
+            if (!PAKAI_SB || !sesiSB) return;
+            const st = $('statusGaleri');
+            if (!diam) { st.hidden = false; st.classList.remove('error'); st.textContent = 'Memuat foto...'; }
+            try {
+                const data = await sbApi('galeri?select=id,judul,kategori,path&order=dibuat.desc&limit=500');
+                foto = data.map(r => ({
+                    id: String(r.id), judul: teks(r.judul, 120), kategori: r.kategori === 'fasilitas' ? 'fasilitas' : 'kegiatan',
+                    path: String(r.path), url: urlFoto(r.path)
+                }));
+                st.hidden = true;
+                renderGaleri();
+            } catch (err) {
+                if (gagalSesi(err)) { sesiHabis(); return; }
+                st.hidden = false;
+                st.classList.add('error');
+                st.textContent = err.ditolak
+                    ? 'Akses ke tabel galeri ditolak oleh Supabase. Jalankan supabase-galeri.sql (versi terbaru) di SQL Editor, lalu muat ulang halaman.'
+                    : 'Foto belum bisa dimuat. Pastikan file supabase-galeri.sql sudah dijalankan di Supabase, lalu muat ulang halaman.';
+            }
+        }
+
+        function renderGaleri() {
+            $('hitungFoto').textContent = foto.length + ' foto';
+            $('daftarFoto').innerHTML = foto.length
+                ? foto.map(f =>
+                    '<li class="foto-kartu"><img src="' + esc(f.url) + '" alt="' + esc(f.judul || 'Foto galeri') + '" loading="lazy">' +
+                    '<div class="foto-info"><strong>' + (esc(f.judul) || '<span class="muted">Tanpa keterangan</span>') + '</strong>' +
+                    '<span class="tag">' + KATEGORI[f.kategori] + '</span></div>' + tombolAksi('foto', f.id) + '</li>').join('')
+                : '<li class="kosong-sel foto-kosong">Belum ada foto. Tekan Tambah foto.</li>';
+        }
+
+        /* Mengecilkan foto di browser sebelum disimpan (hemat kuota dan cepat dibuka) */
+        async function kecilkan(file, maks, mutu) {
+            let src;
+            try {
+                src = await createImageBitmap(file, { imageOrientation: 'from-image' });
+            } catch (e) {
+                src = await new Promise((res, rej) => {
+                    const im = new Image();
+                    const u = URL.createObjectURL(file);
+                    im.onload = () => { URL.revokeObjectURL(u); res(im); };
+                    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('format')); };
+                    im.src = u;
+                });
+            }
+            const w0 = src.naturalWidth || src.width, h0 = src.naturalHeight || src.height;
+            if (!w0 || !h0) throw new Error('format');
+            const skala = Math.min(1, maks / Math.max(w0, h0));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(w0 * skala));
+            c.height = Math.max(1, Math.round(h0 * skala));
+            const g = c.getContext('2d');
+            g.fillStyle = '#fff';
+            g.fillRect(0, 0, c.width, c.height);
+            g.drawImage(src, 0, 0, c.width, c.height);
+            if (src.close) src.close();
+            return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('gagal')), 'image/jpeg', mutu));
+        }
+
+        const blobKeDataUrl = b => new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.onerror = () => rej(new Error('baca'));
+            r.readAsDataURL(b);
+        });
+
+        async function hapusBerkasSB(path) {
+            try {
+                const token = await sbToken();
+                await fetch(SB_BASE + '/storage/v1/object/galeri/' + path, { method: 'DELETE', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token } });
+            } catch (e) {}
+        }
+
+        async function unggahFoto(blob, judul, kategori) {
+            if (!PAKAI_SB) {
+                const url = await blobKeDataUrl(blob);
+                foto.unshift({ id: idBaru(), judul, kategori, url });
+                if (!simpanGaleriLokal()) { foto.shift(); throw new Error('penuh'); }
+                return;
+            }
+            const path = idBaru() + '.jpg';
+            const token = await sbToken();
+            const r = await fetch(SB_BASE + '/storage/v1/object/galeri/' + path, {
+                method: 'POST',
+                headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=31536000' },
+                body: blob
+            });
+            if (r.status === 401) { const e = new Error('izin'); e.izin = true; throw e; }
+            if (r.status === 403) { const e = new Error('ditolak'); e.ditolak = true; throw e; }
+            if (!r.ok) throw new Error('unggah ' + r.status);
+            try {
+                await sbApi('galeri', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ judul, kategori, path }) });
+            } catch (err) {
+                await hapusBerkasSB(path);
+                throw err;
+            }
+        }
+
+        let pratinjauUrls = [];
+        function bersihPratinjau() {
+            pratinjauUrls.forEach(u => URL.revokeObjectURL(u));
+            pratinjauUrls = [];
+            $('pratinjau').innerHTML = '';
+        }
+
+        function bukaDlgFoto(id) {
+            const f = id ? foto.find(x => x.id === id) : null;
+            sedangUbah.foto = f ? f.id : null;
+            $('judulDlgFoto').textContent = f ? 'Ubah foto' : 'Tambah foto';
+            $('fieldBerkas').hidden = !!f;
+            $('fHint').hidden = !!f;
+            $('fBerkas').value = '';
+            bersihPratinjau();
+            $('fJudul').value = f ? f.judul : '';
+            $('fKategori').value = f ? f.kategori : 'kegiatan';
+            $('fErr').textContent = '';
+            $('fProg').hidden = true;
+            $('fSimpan').disabled = false;
+            $('dlgFoto').showModal();
+            (f ? $('fJudul') : $('fBerkas')).focus();
+        }
+
+        $('fBerkas').addEventListener('change', () => {
+            bersihPratinjau();
+            $('fErr').textContent = '';
+            [...$('fBerkas').files].slice(0, 12).forEach(b => {
+                const u = URL.createObjectURL(b);
+                pratinjauUrls.push(u);
+                $('pratinjau').insertAdjacentHTML('beforeend', '<img src="' + u + '" alt="">');
+            });
+        });
+        $('dlgFoto').addEventListener('close', bersihPratinjau);
+
+        $('formFoto').addEventListener('submit', async e => {
+            e.preventDefault();
+            const judul = teks($('fJudul').value, 120);
+            const kategori = $('fKategori').value === 'fasilitas' ? 'fasilitas' : 'kegiatan';
+            $('fErr').textContent = '';
+
+            if (sedangUbah.foto) {                       // mengubah keterangan foto yang sudah ada
+                const f = foto.find(x => x.id === sedangUbah.foto);
+                if (!f) { $('dlgFoto').close(); return; }
+                try {
+                    if (PAKAI_SB) await sbApi('galeri?id=eq.' + encodeURIComponent(f.id), { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ judul, kategori }) });
+                    f.judul = judul; f.kategori = kategori;
+                    if (!PAKAI_SB) simpanGaleriLokal();
+                    renderGaleri();
+                    $('dlgFoto').close();
+                    toast('Foto diperbarui.');
+                } catch (err) {
+                    if (gagalSesi(err)) { $('dlgFoto').close(); sesiHabis(); return; }
+                    $('fErr').textContent = 'Gagal menyimpan. Coba lagi.';
+                }
+                return;
+            }
+
+            const berkas = [...$('fBerkas').files];
+            if (!berkas.length) { $('fErr').textContent = 'Pilih minimal satu foto.'; return; }
+            const boleh = ['image/jpeg', 'image/png', 'image/webp'];
+            const salah = berkas.filter(b => !boleh.includes(b.type) || b.size > 15 * 1024 * 1024);
+            if (salah.length) {
+                $('fErr').textContent = 'Hanya foto JPG, PNG, atau WebP dengan ukuran maksimal 15 MB. Periksa: ' + salah.slice(0, 3).map(b => b.name).join(', ') + '.';
+                return;
+            }
+
+            $('fSimpan').disabled = true;
+            $('fProg').hidden = false;
+            let sukses = 0, penuh = false, sesiTutup = false;
+            const gagalNama = [];
+            for (let i = 0; i < berkas.length; i++) {
+                $('fProg').textContent = 'Mengunggah ' + (i + 1) + ' dari ' + berkas.length + '...';
+                try {
+                    const blob = await kecilkan(berkas[i], PAKAI_SB ? 1600 : 1000, PAKAI_SB ? 0.82 : 0.72);
+                    await unggahFoto(blob, judul, kategori);
+                    sukses++;
+                } catch (err) {
+                    if (gagalSesi(err)) { sesiTutup = true; break; }
+                    if (err.message === 'penuh') { penuh = true; break; }
+                    gagalNama.push(berkas[i].name);
+                }
+            }
+            $('fProg').hidden = true;
+            $('fSimpan').disabled = false;
+            if (sukses && PAKAI_SB) await muatGaleri(true);
+            renderGaleri();
+            if (sesiTutup) { $('dlgFoto').close(); sesiHabis(); return; }
+            if (penuh || gagalNama.length) {
+                $('fErr').textContent = (sukses ? sukses + ' foto berhasil. ' : '') + (penuh
+                    ? 'Penyimpanan browser penuh. Hapus beberapa foto, atau sambungkan Supabase.'
+                    : 'Gagal diunggah: ' + gagalNama.slice(0, 3).join(', ') + (gagalNama.length > 3 ? ', dan lainnya.' : '.'));
+                return;
+            }
+            $('dlgFoto').close();
+            toast(sukses + ' foto ditambahkan.');
+        });
+
+        async function hapusFoto(id) {
+            const f = foto.find(x => x.id === id);
+            if (!f || !confirm('Hapus foto ini dari galeri' + (f.judul ? ' ("' + f.judul + '")' : '') + '?')) return;
+            try {
+                if (PAKAI_SB) {
+                    await sbApi('galeri?id=eq.' + encodeURIComponent(f.id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+                    hapusBerkasSB(f.path);
+                }
+                foto = foto.filter(x => x !== f);
+                if (!PAKAI_SB) simpanGaleriLokal();
+                renderGaleri();
+                toast('Foto dihapus.');
+            } catch (err) {
+                if (gagalSesi(err)) { sesiHabis(); return; }
+                toast('Gagal menghapus foto. Coba lagi.');
+            }
+        }
+
+        $('tambahFoto').addEventListener('click', () => bukaDlgFoto(null));
+
+        $('bacaSemua').addEventListener('click', semuaDibaca);
+        $('muatUlangPesan').addEventListener('click', () => muatPesan(false));
+        $('cariSiswa').addEventListener('input', renderSiswa);
+        $('filterKelas').addEventListener('change', renderSiswa);
+
+        /* ---------- Cadangan data ---------- */
+        $('unduhData').addEventListener('click', () => {
+            const isi = JSON.stringify({ versi: 1, dibuat: new Date().toISOString(), siswa, guru }, null, 2);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([isi], { type: 'application/json' }));
+            a.download = 'cadangan-smp-alfa-omega-' + new Date().toISOString().slice(0, 10) + '.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            toast('Cadangan diunduh.');
+        });
+
+        $('pulihData').addEventListener('click', () => $('berkasPulih').click());
+        $('berkasPulih').addEventListener('change', e => {
+            const f = e.target.files[0];
+            e.target.value = '';
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = () => {
+                try {
+                    const raw = JSON.parse(r.result);
+                    if (!raw || !Array.isArray(raw.siswa) || !Array.isArray(raw.guru)) throw new Error('format');
+                    const s2 = raw.siswa.map(rapikanSiswa).filter(Boolean);
+                    const g2 = raw.guru.map(rapikanGuru).filter(Boolean);
+                    if (!confirm('Ganti semua data sekarang dengan isi file ini (' + s2.length + ' siswa, ' + g2.length + ' guru)?')) return;
+                    siswa = s2; guru = g2;
+                    simpanData(); renderSemua(); toast('Data berhasil dipulihkan.');
+                } catch (err) {
+                    toast('File tidak bisa dibaca. Pilih file cadangan yang diunduh dari panel ini.');
+                }
+            };
+            r.readAsText(f);
+        });
+
+        $('kosongData').addEventListener('click', () => {
+            if (!confirm('Kosongkan semua data siswa dan guru? Unduh cadangan dulu kalau masih perlu.')) return;
+            siswa = []; guru = [];
+            simpanData(); renderSemua(); toast('Semua data dikosongkan.');
+        });
+
+        $('contohData').addEventListener('click', () => {
+            if (!confirm('Ganti semua data dengan data contoh?')) return;
+            try { localStorage.removeItem(DB_KEY); } catch (err) {}
+            muatData(); renderSemua(); toast('Data contoh dikembalikan.');
+        });
+
+        muatData();
+        renderSemua();
+
+                /* Tetap masuk selama tab masih terbuka */
+        muatSesi();
+        if (PAKAI_SB) {
+            document.getElementById('demoNote').hidden = true;
+            document.getElementById('labelUser').textContent = 'Email';
+            const inUser = document.getElementById('username');
+            inUser.type = 'email';
+            inUser.setAttribute('autocomplete', 'email');
+            document.getElementById('loginSub').textContent = 'Masuk dengan email dan password admin.';
+            document.getElementById('muatUlangPesan').hidden = false;
+            document.getElementById('catatanPesan').textContent = 'Pesan dari form "Hubungi kami" di website masuk ke sini otomatis. Daftar diperbarui tiap 1 menit.';
+            if (sesiSB) { tampilDashboard(sesiSB.email); mulaiPesan(); }
+        } else {
+            const sudah = ambil('login');
+            if (sudah) tampilDashboard(sudah);
+        }
+    </script>
+</body>
+</html>

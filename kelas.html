@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Kelas | SMP Alfa Omega</title>
+    <link rel="shortcut icon" href="logo1.jpg" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1A2B5F;
+            --ink-deep: #111D44;
+            --sun: #F5B82E;
+            --sky: #E9EFFA;
+            --paper: #FAFBFD;
+            --text: #1E2535;
+            --muted: #566079;
+            --line: #D6DDEC;
+            --focus: #2E5BE8;
+            --font-head: 'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif;
+            --font-body: 'Figtree', 'Segoe UI', Arial, sans-serif;
+            --header-h: 68px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 1.0625rem;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+        ul { list-style: none; }
+
+        h1, h2, h3 {
+            font-family: var(--font-head);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+        .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .95rem;
+            text-decoration: none;
+            border: 2px solid var(--ink);
+            background: var(--ink);
+            color: #fff;
+            transition: background .2s, color .2s;
+        }
+        .btn:hover { background: var(--ink-deep); }
+        .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .btn-line { background: transparent; color: var(--ink); padding: 13px 26px; font-size: 1rem; }
+        .btn-line:hover { background: var(--ink); color: #fff; }
+
+        /* ============ HEADER ============ */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--header-h);
+            background: rgba(250, 251, 253, .92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .header-in {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--ink);
+        }
+        .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+
+        /* ============ JUDUL ============ */
+        .page-head { padding-block: clamp(48px, 7vw, 96px) 40px; }
+        .page-head h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; margin-bottom: 20px; }
+        .page-head p { font-size: 1.2rem; color: var(--muted); max-width: 56ch; }
+
+        /* ============ FOTO ============ */
+        .banner {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            overflow: hidden;
+            border-radius: 24px;
+            background: var(--sky);
+        }
+        .banner img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ============ FASILITAS DI KELAS ============ */
+        .kelebihan {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: clamp(32px, 6vw, 88px);
+            align-items: start;
+            padding-block: clamp(56px, 8vw, 100px);
+        }
+        .kelebihan h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+
+        .daftar { border-top: 1px solid var(--line); }
+        .daftar li {
+            position: relative;
+            padding: 20px 0 20px 34px;
+            border-bottom: 1px solid var(--line);
+        }
+        .daftar li::before {
+            content: "";
+            position: absolute;
+            left: 4px; top: 1.65em;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--sun);
+        }
+
+        /* ============ FASILITAS LAIN ============ */
+        .lain { background: var(--sky); padding-block: clamp(48px, 7vw, 80px); }
+        .lain h2 { font-size: 1.8rem; margin-bottom: 24px; }
+        .lain-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+        .lain-links a {
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: 2px solid var(--ink);
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            transition: background .2s, color .2s;
+        }
+        .lain-links a:hover { background: var(--ink); color: #fff; }
+
+        @media (max-width: 860px) {
+            .kelebihan { grid-template-columns: 1fr; }
+            .banner { aspect-ratio: 4 / 3; }
+        }
+
+        /* ============ FOOTER ============ */
+        .footer { background: var(--ink-deep); color: #8FA0D0; font-size: .95rem; }
+        .footer .wrap { padding-block: 24px; }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="wrap header-in">
+            <a href="index-baru.html" class="brand">
+                <img src="logo1.jpg" alt="">
+                SMP Alfa Omega
+            </a>
+            <a href="index-baru.html#fasilitas" class="btn">
+                <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                Fasilitas
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap">
+            <div class="page-head">
+                <h1>Ruang Kelas</h1>
+                <p>Ruang kelas kami didesain bersih dan tertata rapi untuk menciptakan suasana belajar yang tenang, nyaman, dan mendukung fokus seluruh siswa selama jam pelajaran.</p>
+            </div>
+
+            <div class="banner">
+                <img src="kelas.webp" alt="Ruang kelas">
+            </div>
+
+            <section class="kelebihan">
+                <h2>Fasilitas di dalam kelas</h2>
+                <ul class="daftar">
+                    <li>Meja dan kursi yang kokoh untuk mendukung kenyamanan duduk siswa.</li>
+                    <li>Papan tulis yang bersih dan jelas untuk mempermudah penjelasan materi.</li>
+                    <li>Sistem pencahayaan yang terang dan sirkulasi udara alami yang baik.</li>
+                    <li>Kipas angin dinding untuk menjaga kesegaran ruang belajar.</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="lain">
+            <div class="wrap">
+                <h2>Fasilitas lainnya</h2>
+                <div class="lain-links">
+                    <a href="lab-komputer.html">Lab Komputer</a>
+                    <a href="lab-ipa.html">Lab IPA</a>
+                    <a href="perpustakaan.html">Perpustakaan</a>
+                </div>
+                <a href="tes.html" class="btn btn-line">Kembali ke beranda</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">&copy; 2026 SMP Alfa Omega. Hak cipta dilindungi.</div>
+    </footer>
+
+</body>
+</html>

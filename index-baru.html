@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP Alfa Omega</title>
+    <meta name="description" content="SMP Alfa Omega: sekolah menengah pertama yang membangun karakter, prestasi, dan akhlak mulia.">
+    <link rel="shortcut icon" href="logo1.jpg" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============ TOKENS ============ */
+        :root {
+            --ink: #1A2B5F;
+            --ink-deep: #111D44;
+            --sun: #F5B82E;
+            --sky: #E9EFFA;
+            --paper: #FAFBFD;
+            --text: #1E2535;
+            --muted: #566079;
+            --line: #D6DDEC;
+            --focus: #2E5BE8;
+
+            --font-head: 'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif;
+            --font-body: 'Figtree', 'Segoe UI', Arial, sans-serif;
+
+            /* Bentuk lengkung khas: dipakai di semua foto utama */
+            --arch: 50% 50% 20px 20px / 40% 40% 20px 20px;
+            --header-h: 68px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 1.0625rem;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+        ul { list-style: none; }
+
+        h1, h2, h3 {
+            font-family: var(--font-head);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+        .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+        .sec { padding-block: clamp(64px, 9vw, 120px); }
+
+        .h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); margin-bottom: 20px; }
+        .lead { font-size: 1.2rem; color: var(--muted); max-width: 52ch; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 2px solid var(--ink);
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+        .btn-solid { background: var(--ink); color: #fff; }
+        .btn-solid:hover { background: var(--ink-deep); }
+        .btn-line { background: transparent; color: var(--ink); }
+        .btn-line:hover { background: var(--ink); color: #fff; }
+
+        /* ============ HEADER ============ */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--header-h);
+            background: rgba(250, 251, 253, .92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-in {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--ink);
+        }
+        .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+
+        .nav { display: flex; align-items: center; gap: 28px; }
+
+        .nav-links { display: flex; gap: 26px; }
+
+        .nav-links a {
+            position: relative;
+            display: block;
+            padding: 8px 0;
+            font-size: .95rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; bottom: 2px;
+            height: 3px;
+            background: var(--sun);
+            border-radius: 3px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .25s ease;
+        }
+        .nav-links a:hover::after,
+        .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
+
+        .nav .btn { padding: 8px 20px; font-size: .95rem; }
+
+        .hamburger {
+            display: none;
+            width: 44px;
+            height: 44px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 3px;
+            background: var(--ink);
+            border-radius: 3px;
+            transition: transform .3s ease, opacity .3s ease;
+        }
+        .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+        @media (max-width: 960px) {
+            .hamburger { display: flex; }
+
+            .nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--paper);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height .35s ease;
+            }
+            .nav.active { max-height: 480px; }
+            .nav-links { flex-direction: column; gap: 0; padding: 8px 20px 16px; }
+            .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+            .nav-links a::after { display: none; }
+            .nav-links a[aria-current="true"] { color: var(--ink); font-weight: 600; box-shadow: inset 4px 0 0 var(--sun); padding-left: 14px; }
+            .nav > .btn { display: none; }
+        }
+
+        /* ============ HERO ============ */
+        .hero { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 8vw, 110px); }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: clamp(32px, 6vw, 80px);
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6.4vw, 5rem);
+            margin-bottom: 24px;
+            font-weight: 800;
+        }
+
+        .hero .lead { margin-bottom: 36px; }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+        .hero-art {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            justify-self: center;
+            aspect-ratio: 4 / 5;
+        }
+        .hero-art::before {
+            content: "";
+            position: absolute;
+            inset: 20px -20px -20px 20px;
+            background: var(--sun);
+            border-radius: var(--arch);
+        }
+
+        .arch {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: var(--arch);
+            background: var(--sky);
+        }
+        .arch img { width: 100%; height: 100%; object-fit: cover; }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            animation: slide 15s linear infinite both;
+        }
+        .slide:nth-child(2) { animation-delay: 5s; }
+        .slide:nth-child(3) { animation-delay: 10s; }
+
+        @keyframes slide {
+            0%   { opacity: 0; }
+            7%   { opacity: 1; }
+            33%  { opacity: 1; }
+            40%  { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-art { max-width: 340px; margin-right: 20px; }
+        }
+
+        /* ============ SAMBUTAN ============ */
+        .sambutan { background: var(--sky); }
+
+        .sambutan-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: clamp(32px, 6vw, 88px);
+            align-items: center;
+        }
+
+        .kepsek { text-align: left; }
+        .kepsek .arch { aspect-ratio: 4 / 5; height: auto; }
+        .kepsek h3 { font-size: 1.25rem; margin-top: 20px; }
+        .kepsek p { color: var(--muted); font-size: .95rem; }
+
+        .sambutan-text { max-width: 62ch; }
+        .sambutan-text p { margin-bottom: 18px; color: var(--text); }
+        .sambutan-text .first { font-size: 1.35rem; line-height: 1.5; color: var(--ink); font-weight: 500; }
+
+        @media (max-width: 860px) {
+            .sambutan-grid { grid-template-columns: 1fr; }
+            .kepsek { max-width: 300px; }
+        }
+
+        /* ============ PROFIL ============ */
+        .split {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: clamp(32px, 6vw, 88px);
+            align-items: center;
+        }
+        .split .arch { aspect-ratio: 4 / 5; height: auto; }
+        .split-text p { max-width: 60ch; color: var(--text); }
+
+        .visimisi {
+            margin-top: clamp(56px, 8vw, 96px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(24px, 4vw, 56px);
+            padding-top: clamp(32px, 5vw, 56px);
+            border-top: 1px solid var(--line);
+        }
+        .visimisi h3 { font-size: 1.7rem; margin-bottom: 14px; }
+        .visimisi p { color: var(--text); max-width: 52ch; }
+        .visimisi li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 10px;
+            max-width: 52ch;
+        }
+        .visimisi li::before {
+            content: "";
+            position: absolute;
+            left: 0; top: .6em;
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            background: var(--sun);
+        }
+
+        @media (max-width: 860px) {
+            .split { grid-template-columns: 1fr; }
+            .split .arch { max-width: 320px; }
+            .visimisi { grid-template-columns: 1fr; }
+        }
+
+        /* ============ FASILITAS ============ */
+        .fasilitas { background: var(--sky); }
+
+        .fasilitas-grid {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: clamp(32px, 6vw, 88px);
+            align-items: start;
+        }
+        .fasilitas-head { position: sticky; top: calc(var(--header-h) + 40px); }
+
+        .fasilitas-list { border-top: 1px solid var(--line); }
+
+        .fasilitas-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px 24px;
+            align-items: center;
+            padding: 28px 12px;
+            border-bottom: 1px solid var(--line);
+            text-decoration: none;
+            transition: background .2s;
+        }
+        .fasilitas-item:hover { background: rgba(255, 255, 255, .7); }
+        .fasilitas-item h3 { font-size: 1.6rem; }
+        .fasilitas-item p { grid-column: 1; color: var(--muted); max-width: 50ch; }
+
+        .go {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            display: grid;
+            place-items: center;
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--ink);
+            color: var(--ink);
+            transition: background .2s, border-color .2s;
+        }
+        .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .fasilitas-item:hover .go { background: var(--sun); border-color: var(--sun); }
+
+        @media (max-width: 860px) {
+            .fasilitas-grid { grid-template-columns: 1fr; }
+            .fasilitas-head { position: static; }
+        }
+
+        /* ============ GURU ============ */
+        .guru-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+        .guru-head .h2 { margin-bottom: 8px; }
+
+        .guru-ctrl { display: flex; gap: 10px; flex: none; }
+        .ctrl {
+            display: grid;
+            place-items: center;
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--ink);
+            background: transparent;
+            color: var(--ink);
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+        .ctrl:hover { background: var(--ink); color: #fff; }
+        .ctrl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+        .guru-track {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            padding-bottom: 8px;
+        }
+        .guru-track::-webkit-scrollbar { display: none; }
+
+        .guru-card {
+            flex: none;
+            width: 220px;
+            scroll-snap-align: start;
+            text-decoration: none;
+        }
+        .guru-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 18px;
+            background: var(--sky);
+            transition: transform .3s ease;
+        }
+        .guru-card:hover img { transform: translateY(-6px); }
+        .guru-card h3 { font-size: 1.2rem; margin-top: 14px; }
+        .guru-card p { color: var(--muted); font-size: .95rem; }
+
+        /* ============ EKSTRAKURIKULER ============ */
+        .ekskul { background: var(--ink); color: #fff; }
+        .ekskul .h2 { color: #fff; }
+        .ekskul .lead { color: #C9D3EE; }
+
+        .ekskul-grid {
+            display: grid;
+            grid-template-columns: 4fr 6fr;
+            gap: clamp(32px, 6vw, 80px);
+            margin-top: 48px;
+            align-items: start;
+        }
+
+        .tabs { border-top: 1px solid rgba(255, 255, 255, .2); }
+        .tab {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, .2);
+            padding: 20px 0 20px 18px;
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #AEBBE0;
+            cursor: pointer;
+            position: relative;
+            transition: color .2s, padding .2s;
+        }
+        .tab::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 20%; bottom: 20%;
+            width: 5px;
+            border-radius: 5px;
+            background: var(--sun);
+            transform: scaleY(0);
+            transition: transform .25s ease;
+        }
+        .tab:hover { color: #fff; }
+        .tab[aria-selected="true"] { color: #fff; padding-left: 26px; }
+        .tab[aria-selected="true"]::before { transform: scaleY(1); }
+        .ekskul :focus-visible { outline-color: var(--sun); }
+
+        .ekskul-panel img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 22px;
+            background: var(--ink-deep);
+        }
+        .ekskul-panel h3 { color: #fff; font-size: 1.7rem; margin: 22px 0 8px; }
+        .ekskul-panel p { color: #C9D3EE; max-width: 52ch; }
+
+        @media (max-width: 860px) {
+            .ekskul-grid { grid-template-columns: 1fr; }
+            .tab { font-size: 1.35rem; }
+        }
+
+        /* ============ GALERI ============ */
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: 16px;
+            margin-top: 40px;
+        }
+        .foto {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            background: var(--sky);
+        }
+        .foto:first-child { grid-column: span 2; grid-row: span 2; }
+        .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+        .foto:hover img { transform: scale(1.05); }
+        .foto figcaption {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            padding: 36px 18px 14px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(to top, rgba(17, 29, 68, .85), transparent);
+            transform: translateY(100%);
+            transition: transform .3s ease;
+        }
+        .foto:hover figcaption,
+        .foto:focus-within figcaption { transform: translateY(0); }
+
+        .galeri-more { margin-top: 36px; }
+
+        @media (max-width: 860px) {
+            .galeri-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: 12px; }
+            .foto figcaption { transform: translateY(0); padding-top: 28px; font-size: .9rem; }
+        }
+
+        /* ============ HUBUNGI KAMI ============ */
+        .kontak { background: var(--sky); }
+
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: clamp(32px, 6vw, 88px);
+            align-items: start;
+        }
+
+        .kontak .kontak-list { margin-top: 36px; }
+        .kontak .kontak-list dt { color: var(--muted); }
+        .kontak .kontak-list dd,
+        .kontak .kontak-list dd a { color: var(--ink); font-weight: 600; }
+
+        .form-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: clamp(24px, 4vw, 40px);
+        }
+
+        .field { margin-bottom: 20px; }
+        .field label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            background: var(--paper);
+            font: inherit;
+            color: var(--text);
+            transition: border-color .2s;
+        }
+        .field textarea { resize: vertical; min-height: 140px; }
+        .field input:hover,
+        .field select:hover,
+        .field textarea:hover { border-color: #AEBBE0; }
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(46, 91, 232, .25); }
+
+        .form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        button.btn { font-family: inherit; }
+        .btn[hidden] { display: none; }
+        .btn-wa { background: #1E7B4B; border-color: #1E7B4B; color: #fff; }
+        .btn-wa:hover { background: #17613B; border-color: #17613B; }
+
+        .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        .form-status { margin-top: 16px; min-height: 1.65em; color: var(--muted); font-size: .95rem; }
+        .form-status.error { color: #B3261E; }
+
+        @media (max-width: 860px) {
+            .kontak-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ============ FOOTER ============ */
+        .footer-about { color: #C9D3EE; max-width: 34ch; }
+        .footer { background: var(--ink-deep); color: #C9D3EE; }
+        .footer :focus-visible { outline-color: var(--sun); }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 6fr 3fr 3fr;
+            gap: clamp(32px, 5vw, 72px);
+            padding-block: clamp(56px, 8vw, 96px);
+        }
+        .footer h2 { color: #fff; font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 28px; max-width: 18ch; }
+        .footer h3 { color: #fff; font-size: 1.1rem; margin-bottom: 16px; }
+
+        .kontak-list { display: grid; gap: 14px; }
+        .kontak-list dt { font-size: .85rem; color: #8FA0D0; }
+        .kontak-list dd a, .kontak-list dd { color: #fff; text-decoration: none; }
+        .kontak-list dd a:hover { text-decoration: underline; text-decoration-color: var(--sun); text-underline-offset: 4px; }
+
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { text-decoration: none; }
+        .footer-links a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--sun); text-underline-offset: 4px; }
+
+        .social { display: flex; gap: 12px; margin-top: 28px; }
+        .social a {
+            display: grid;
+            place-items: center;
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
+            color: #fff;
+            transition: background .2s, color .2s;
+        }
+        .social a:hover { background: var(--sun); color: var(--ink-deep); }
+        .social svg { width: 18px; height: 18px; fill: currentColor; }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, .14);
+            padding-block: 22px;
+            font-size: .9rem;
+            color: #8FA0D0;
+        }
+
+        @media (max-width: 860px) {
+            .footer-top { grid-template-columns: 1fr; }
+        }
+
+        /* ============ AKSESIBILITAS ============ */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .slide { animation: none; }
+            .slide:first-child { opacity: 1; }
+            * { transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <div class="wrap header-in">
+            <a href="#beranda" class="brand">
+                <img src="logo1.jpg" alt="">
+                SMP Alfa Omega
+            </a>
+
+            <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav" id="nav" aria-label="Menu utama">
+                <ul class="nav-links">
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#profil">Profil</a></li>
+                    <li><a href="#fasilitas">Fasilitas</a></li>
+                    <li><a href="#guru">Guru</a></li>
+                    <li><a href="#ekstra">Ekstrakurikuler</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+                <a href="#kontak" class="btn btn-solid">Hubungi kami</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+        <section class="hero" id="beranda">
+            <div class="wrap hero-grid">
+                <div>
+                    <h1>Tempat murid belajar, bertumbuh, dan berkarya.</h1>
+                    <p class="lead">SMP Alfa Omega membangun karakter, prestasi, dan akhlak mulia lewat belajar yang dekat dengan setiap murid.</p>
+                    <div class="hero-actions">
+                        <a href="#profil" class="btn btn-solid">Kenali sekolah kami</a>
+                        <a href="#kontak" class="btn btn-line">Hubungi kami</a>
+                    </div>
+                </div>
+
+                <div class="hero-art">
+                    <div class="arch">
+                        <div class="slide"><img src="school.jpg" alt="Gedung SMP Alfa Omega"></div>
+                        <div class="slide"><img src="lab ipa.jpg" alt="Laboratorium IPA"></div>
+                        <div class="slide"><img src="lab kompute.jpg" alt="Laboratorium komputer"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SAMBUTAN ================= -->
+        <section class="sec sambutan" id="sambutan">
+            <div class="wrap sambutan-grid">
+                <figure class="kepsek">
+                    <div class="arch">
+                        <img src="kepsek1.webp" alt="Foto Kepala Sekolah" loading="lazy">
+                    </div>
+                    <figcaption>
+                        <h3>Drs. Lorem, M.Pd.</h3>
+                        <p>Kepala Sekolah</p>
+                    </figcaption>
+                </figure>
+
+                <div class="sambutan-text">
+                    <h2 class="h2">Sambutan Kepala Sekolah</h2>
+                    <p class="first">Selamat datang di SMP Alfa Omega. Kami percaya setiap anak punya kemampuan untuk berkembang bila diberi ruang dan pendampingan yang tepat.</p>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo incidunt similique amet dolorum hic asperiores itaque. Quas voluptates rerum molestias, quo fugiat soluta perferendis ullam saepe excepturi voluptatem suscipit veniam.</p>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae minus debitis voluptatibus enim, quod eveniet porro, mollitia cupiditate commodi, esse autem expedita.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROFIL ================= -->
+        <section class="sec" id="profil">
+            <div class="wrap">
+                <div class="split">
+                    <div class="arch">
+                        <img src="school.jpg" alt="Gedung sekolah" loading="lazy">
+                    </div>
+                    <div class="split-text">
+                        <h2 class="h2">Sejarah sekolah</h2>
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Soluta eaque possimus magni illo ab ducimus, minima doloremque praesentium, voluptas sapiente odio vero iusto sit delectus, qui maiores eveniet! Quam, perspiciatis repellat qui beatae, laboriosam ipsum veritatis ea omnis dicta illo exercitationem minus facere modi provident fugit nesciunt debitis! Officiis, expedita?</p>
+                    </div>
+                </div>
+
+                <div class="visimisi">
+                    <div>
+                        <h3>Visi</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta eaque possimus magni illo ab ducimus, minima doloremque praesentium.</p>
+                    </div>
+                    <div>
+                        <h3>Misi</h3>
+                        <ul>
+                            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                            <li>Soluta eaque possimus magni illo ab ducimus minima.</li>
+                            <li>Doloremque praesentium voluptas sapiente odio vero iusto.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FASILITAS ================= -->
+        <section class="sec fasilitas" id="fasilitas">
+            <div class="wrap fasilitas-grid">
+                <div class="fasilitas-head">
+                    <h2 class="h2">Fasilitas sekolah</h2>
+                    <p class="lead">Ruang belajar yang nyaman dan lengkap untuk kegiatan sehari-hari murid.</p>
+                </div>
+
+                <div class="fasilitas-list">
+                    <a href="kelas.html" class="fasilitas-item">
+                        <h3>Ruang Kelas</h3>
+                        <p>Dilengkapi kursi, meja, papan tulis bersih, dan kipas angin untuk kenyamanan belajar.</p>
+                        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </a>
+                    <a href="lab-komputer.html" class="fasilitas-item">
+                        <h3>Lab Komputer</h3>
+                        <p>Tersedia komputer baru, jaringan internet cepat, dan AC untuk praktikum TIK.</p>
+                        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </a>
+                    <a href="lab-ipa.html" class="fasilitas-item">
+                        <h3>Lab IPA</h3>
+                        <p>Memiliki alat peraga, mikroskop, dan bahan praktikum fisika, kimia, serta biologi.</p>
+                        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </a>
+                    <a href="perpustakaan.html" class="fasilitas-item">
+                        <h3>Perpustakaan</h3>
+                        <p>Koleksi buku lengkap, tempat duduk nyaman, dan suasana tenang untuk membaca.</p>
+                        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GURU ================= -->
+        <section class="sec" id="guru">
+            <div class="wrap">
+                <div class="guru-head">
+                    <div>
+                        <h2 class="h2">Guru-guru kami</h2>
+                        <p class="lead">Pendidik yang mendampingi murid dari kelas ke kelas.</p>
+                    </div>
+                    <div class="guru-ctrl">
+                        <button class="ctrl" id="prevBtn" aria-label="Guru sebelumnya"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+                        <button class="ctrl" id="nextBtn" aria-label="Guru berikutnya"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    </div>
+                </div>
+
+                <div class="guru-track" id="teacherTrack">
+                    <a href="miss1.html" class="guru-card">
+                        <img src="kepsek1.webp" alt="Foto Tri" loading="lazy">
+                        <h3>Tri</h3>
+                        <p>Guru Matematika</p>
+                    </a>
+                    <a href="miss2.html" class="guru-card">
+                        <img src="kepsek1.webp" alt="Foto Siti" loading="lazy">
+                        <h3>Siti</h3>
+                        <p>Guru Matematika</p>
+                    </a>
+                    <a href="mr1.html" class="guru-card">
+                        <img src="kepsek1.webp" alt="Foto Joko Widodo" loading="lazy">
+                        <h3>Joko Widodo</h3>
+                        <p>Guru Matematika</p>
+                    </a>
+                    <a href="mr2.html" class="guru-card">
+                        <img src="kepsek1.webp" alt="Foto Budi Santoso" loading="lazy">
+                        <h3>Budi Santoso</h3>
+                        <p>Guru Matematika</p>
+                    </a>
+                    <a href="miss3.html" class="guru-card">
+                        <img src="kepsek1.webp" alt="Foto Ahmad Yani" loading="lazy">
+                        <h3>Ahmad Yani</h3>
+                        <p>Guru Matematika</p>
+                    </a>
+                    <a href="miss4.html" class="guru-card">
+                        <img src="kepsek1.webp" alt="Foto Prabowo" loading="lazy">
+                        <h3>Prabowo</h3>
+                        <p>Guru Matematika</p>
+                    </a>
+                    <a href="miss5.html" class="guru-card">
+                        <img src="kepsek1.webp" alt="Foto Subianto" loading="lazy">
+                        <h3>Subianto</h3>
+                        <p>Guru Matematika</p>
+                     </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EKSTRAKURIKULER ================= -->
+        <section class="sec ekskul" id="ekstra">
+            <div class="wrap">
+                <h2 class="h2">Ekstrakurikuler</h2>
+                <p class="lead">Pilih kegiatan untuk mengembangkan minat dan bakat di luar jam pelajaran.</p>
+
+                <div class="ekskul-grid">
+                    <div class="tabs" role="tablist" aria-label="Daftar ekstrakurikuler" id="tabs">
+                        <button class="tab" role="tab" aria-selected="true"
+                            data-img="ekstra pramuka.webp"
+                            data-title="Pramuka"
+                            data-desc="Ekstrakurikuler wajib yang diikuti seluruh murid kelas X selama 1 tahun.">Pramuka</button>
+                        <button class="tab" role="tab" aria-selected="false"
+                            data-img="badminton.jpg"
+                            data-title="Bulu Tangkis"
+                            data-desc="Wadah bagi murid untuk mengembangkan minat dan bakat dalam olahraga tepuk bulu.">Bulu Tangkis</button>
+                        <button class="tab" role="tab" aria-selected="false"
+                            data-img="basket.webp"
+                            data-title="Bola Basket"
+                            data-desc="Wadah bagi murid yang ingin mengembangkan kemampuan dan minatnya dalam olahraga bola basket.">Bola Basket</button>
+                        <button class="tab" role="tab" aria-selected="false"
+                            data-img="dance.jpg"
+                            data-title="Dance"
+                            data-desc="Melatih kelincahan dan kemampuan menyesuaikan diri dengan berbagai gaya tarian.">Dance</button>
+                        <button class="tab" role="tab" aria-selected="false"
+                            data-img="hitung.jpeg"
+                            data-title="Matematika"
+                            data-desc="Kegiatan menantang yang mengasah logika dan kemampuan memecahkan masalah.">Matematika</button>
+                    </div>
+
+                    <div class="ekskul-panel" role="tabpanel" aria-live="polite">
+                        <img id="ekskulImg" src="ekstra pramuka.webp" alt="Pramuka">
+                        <h3 id="ekskulTitle">Pramuka</h3>
+                        <p id="ekskulDesc">Ekstrakurikuler wajib yang diikuti seluruh murid kelas X selama 1 tahun.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GALERI ================= -->
+        <section class="sec" id="galeri">
+            <div class="wrap">
+                <h2 class="h2">Galeri</h2>
+                <p class="lead">Potret kegiatan dan suasana belajar di sekolah.</p>
+
+                <div class="galeri-grid">
+                    <figure class="foto">
+                        <img src="ekstra pramuka.webp" alt="Kegiatan Pramuka" loading="lazy">
+                        <figcaption>Kegiatan Pramuka</figcaption>
+                    </figure>
+                    <figure class="foto">
+                        <img src="badminton.jpg" alt="Latihan bulu tangkis" loading="lazy">
+                        <figcaption>Latihan bulu tangkis</figcaption>
+                    </figure>
+                    <figure class="foto">
+                        <img src="basket.webp" alt="Latihan bola basket" loading="lazy">
+                        <figcaption>Latihan bola basket</figcaption>
+                    </figure>
+                    <figure class="foto">
+                        <img src="dance.jpg" alt="Latihan dance" loading="lazy">
+                        <figcaption>Latihan dance</figcaption>
+                    </figure>
+                    <figure class="foto">
+                        <img src="hitung.jpeg" alt="Kegiatan matematika" loading="lazy">
+                        <figcaption>Kegiatan matematika</figcaption>
+                    </figure>
+                    <figure class="foto">
+                        <img src="lab ipa.jpg" alt="Laboratorium IPA" loading="lazy">
+                        <figcaption>Laboratorium IPA</figcaption>
+                    </figure>
+                </div>
+
+                <div class="galeri-more">
+                    <a href="galeri.html" class="btn btn-line">Lihat semua foto</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HUBUNGI KAMI ================= -->
+        <section class="sec kontak" id="kontak">
+            <div class="wrap kontak-grid">
+                <div>
+                    <h2 class="h2">Hubungi kami</h2>
+                    <p class="lead">Tulis pertanyaanmu tentang pendaftaran, kunjungan, atau hal lain. Kami balas secepatnya.</p>
+
+                    <dl class="kontak-list">
+                        <div>
+                            <dt>Alamat</dt>
+                            <dd>Jl. Pendidikan No. 123</dd>
+                        </div>
+                        <div>
+                            <dt>Telepon</dt>
+                            <dd><a href="tel:+622112345678">(021) 1234 5678</a></dd>
+                        </div>
+                        <div>
+                            <dt>Email</dt>
+                            <dd><a href="mailto:SmpsLoremIpsum@email.com">SmpsLoremIpsum@email.com</a></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <form class="form-card" id="kontakForm">
+                    <div class="field">
+                        <label for="nama">Nama</label>
+                        <input type="text" id="nama" name="nama" autocomplete="name" maxlength="80" required>
+                    </div>
+                    <div class="field">
+                        <label for="keperluan">Keperluan</label>
+                        <select id="keperluan" name="keperluan">
+                            <option>Informasi pendaftaran</option>
+                            <option>Kunjungan ke sekolah</option>
+                            <option>Pertanyaan lainnya</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="pesan">Pesan</label>
+                        <textarea id="pesan" name="pesan" rows="5" maxlength="2000" required></textarea>
+                    </div>
+                    <div class="hp" aria-hidden="true"><label for="website">Jangan diisi</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-solid" data-via="kirim" id="kirimBtn">Kirim pesan</button>
+                        <button type="submit" class="btn btn-wa" data-via="wa" id="waBtn" hidden>Kirim lewat WhatsApp</button>
+                    </div>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="wrap footer-top">
+            <div>
+                <h2>SMP Alfa Omega</h2>
+                <p class="footer-about">Membangun karakter, prestasi, dan akhlak mulia bagi generasi masa depan.</p>
+            </div>
+
+            <div>
+                <h3>Menu cepat</h3>
+                <ul class="footer-links">
+                    <li><a href="#profil">Profil sekolah</a></li>
+                    <li><a href="#fasilitas">Fasilitas</a></li>
+                    <li><a href="#guru">Daftar guru</a></li>
+                    <li><a href="#ekstra">Ekstrakurikuler</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Ikuti kami</h3>
+                <div class="social">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                    </a>
+                    <a href="#" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <div class="wrap">&copy; 2026 SMP Alfa Omega. Hak cipta dilindungi.</div>
+        </div>
+    </footer>
+
+    <script>
+        /* ---------- Hamburger ---------- */
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            nav.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        }
+
+        hamburger.addEventListener('click', () => {
+            const open = hamburger.classList.toggle('active');
+            nav.classList.toggle('active', open);
+            hamburger.setAttribute('aria-expanded', String(open));
+        });
+
+        nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+        /* ---------- Menu aktif saat scroll ---------- */
+        const links = [...document.querySelectorAll('.nav-links a')];
+        const targets = links
+            .map(a => document.querySelector(a.getAttribute('href')))
+            .filter(Boolean);
+
+        const spy = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                links.forEach(a => {
+                    a.toggleAttribute('aria-current', false);
+                    a.removeAttribute('aria-current');
+                });
+                const active = links.find(a => a.getAttribute('href') === '#' + entry.target.id);
+                if (active) active.setAttribute('aria-current', 'true');
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+
+        targets.forEach(t => spy.observe(t));
+
+        /* ---------- Slider guru ---------- */
+        const track = document.getElementById('teacherTrack');
+        const step = () => track.querySelector('.guru-card').offsetWidth + 22;
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            track.scrollBy({ left: -step(), behavior: 'smooth' });
+        });
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            track.scrollBy({ left: step(), behavior: 'smooth' });
+        });
+
+        /* ---------- Tab ekstrakurikuler ---------- */
+        const tabs = document.querySelectorAll('.tab');
+        const eImg = document.getElementById('ekskulImg');
+        const eTitle = document.getElementById('ekskulTitle');
+        const eDesc = document.getElementById('ekskulDesc');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+                tab.setAttribute('aria-selected', 'true');
+                eImg.src = tab.dataset.img;
+                eImg.alt = tab.dataset.title;
+                eTitle.textContent = tab.dataset.title;
+                eDesc.textContent = tab.dataset.desc;
+            });
+        });
+
+        /* ---------- Form Hubungi kami ----------
+           Supaya pesan LANGSUNG masuk ke email sekolah tanpa membuka aplikasi email:
+           1. Daftar gratis di https://web3forms.com dengan email sekolah.
+           2. Salin "Access Key" yang dikirim ke email itu, tempel di WEB3FORMS_KEY.
+           Kalau WEB3FORMS_KEY dibiarkan kosong, form memakai cara lama (membuka aplikasi email).
+
+           - EMAIL_TUJUAN : dipakai hanya untuk cara lama
+           - WA_NOMOR     : nomor WhatsApp format internasional tanpa + atau spasi,
+                            contoh "6281234567890". Kosongkan ("") kalau tidak dipakai;
+                            tombol WhatsApp baru muncul setelah diisi. */
+        /* Pesan masuk ke panel admin lewat Supabase (lihat petunjuk pemasangan).
+           Isi SUPABASE_URL dan SUPABASE_KEY dengan nilai dari project Supabase milik sekolah.
+           Key ini memang boleh terlihat publik (tipe "anon" atau "publishable"). Yang melindungi data adalah aturan di database.
+           Kalau salah satunya kosong, form memakai Web3Forms atau cara lama di bawah. */
+        const SUPABASE_URL = 'https://fuietdvfwsmjeuwlboxx.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1aWV0ZHZmd3NtamV1d2xib3h4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwODYzMDQsImV4cCI6MjExMjY2MjMwNH0.72sKlKSJOX1GcSJ3-3cFdfpesAGYvndel806e2j8blw';
+
+        const WEB3FORMS_KEY = '';
+        const EMAIL_TUJUAN = 'SmpsLoremIpsum@email.com';
+        const WA_NOMOR = '';
+
+        const form = document.getElementById('kontakForm');
+        const status = document.getElementById('formStatus');
+        const waBtn = document.getElementById('waBtn');
+        const kirimBtn = document.getElementById('kirimBtn');
+
+        if (WA_NOMOR) waBtn.hidden = false;
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            const via = e.submitter ? e.submitter.dataset.via : 'kirim';
+            const nama = form.nama.value.trim();
+            const keperluan = form.keperluan.value;
+            const pesan = form.pesan.value.trim();
+
+            const isi = 'Halo SMP Alfa Omega,\n\n' + pesan + '\n\nKeperluan: ' + keperluan + '\nNama: ' + nama;
+
+            status.classList.remove('error');
+
+            if (via === 'wa' && WA_NOMOR) {
+                window.open('https://wa.me/' + WA_NOMOR + '?text=' + encodeURIComponent(isi), '_blank', 'noopener');
+                status.textContent = 'WhatsApp dibuka. Tekan kirim di sana untuk mengirim pesanmu.';
+                return;
+            }
+
+            if (SUPABASE_URL && SUPABASE_KEY) {
+                if (form.website && form.website.value) {   // kolom jebakan untuk bot
+                    status.textContent = 'Pesan terkirim. Terima kasih, kami akan membalas secepatnya.';
+                    form.reset();
+                    return;
+                }
+                if (!nama || !pesan) {
+                    status.classList.add('error');
+                    status.textContent = 'Isi nama dan pesan dulu.';
+                    return;
+                }
+                let terakhir = 0;
+                try { terakhir = Number(localStorage.getItem('pesan_terakhir') || 0); } catch (err) {}
+                if (Date.now() - terakhir < 30000) {
+                    status.classList.add('error');
+                    status.textContent = 'Tunggu sebentar sebelum mengirim pesan lagi.';
+                    return;
+                }
+                kirimBtn.disabled = true;
+                status.textContent = 'Mengirim pesan...';
+                try {
+                    const res = await fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/pesan', {
+                        method: 'POST',
+                        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+                        body: JSON.stringify({ nama: nama, keperluan: keperluan, isi: pesan })
+                    });
+                    if (!res.ok) throw new Error('http ' + res.status);
+                    try { localStorage.setItem('pesan_terakhir', String(Date.now())); } catch (err) {}
+                    status.textContent = 'Pesan terkirim. Terima kasih, kami akan membalas secepatnya.';
+                    form.reset();
+                } catch (err) {
+                    status.classList.add('error');
+                    status.textContent = 'Pesan belum terkirim. Periksa koneksi internet lalu coba lagi.';
+                } finally {
+                    kirimBtn.disabled = false;
+                }
+            } else if (WEB3FORMS_KEY) {
+                kirimBtn.disabled = true;
+                status.textContent = 'Mengirim pesan...';
+                try {
+                    const res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            access_key: WEB3FORMS_KEY,
+                            subject: keperluan + ' - ' + nama,
+                            from_name: nama,
+                            name: nama,
+                            keperluan: keperluan,
+                            message: pesan
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        status.textContent = 'Pesan terkirim. Terima kasih, kami akan membalas secepatnya.';
+                        form.reset();
+                    } else {
+                        throw new Error(data.message || 'gagal');
+                    }
+                } catch (err) {
+                    status.classList.add('error');
+                    status.textContent = 'Pesan belum terkirim. Periksa koneksi internet lalu coba lagi.';
+                } finally {
+                    kirimBtn.disabled = false;
+                }
+            } else {
+                window.location.href = 'mailto:' + EMAIL_TUJUAN +
+                    '?subject=' + encodeURIComponent(keperluan + ' - ' + nama) +
+                    '&body=' + encodeURIComponent(isi);
+                status.textContent = 'Aplikasi email dibuka. Tekan kirim di sana untuk mengirim pesanmu.';
+            }
+        });
+    </script>
+</body>
+</html>
